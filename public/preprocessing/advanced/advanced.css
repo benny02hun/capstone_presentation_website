@@ -1,0 +1,73 @@
+/* ===================================================================
+   Advanced Preprocessing — Page-specific styles
+   =================================================================== */
+
+/* Override chapter.css for 8 viz sections */
+#section-1,
+#section-2,
+#section-3,
+#section-4,
+#section-5,
+#section-6,
+#section-7,
+#section-8 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Step numbers in headings */
+.step-num {
+    display: inline-block;
+    margin-right: 0.3rem;
+    font-size: 1.1em;
+}
+
+/* Population image styling */
+.population-img {
+    width: 100%;
+    max-width: 540px;
+    border-radius: 14px;
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.1);
+}
+
+.population-caption {
+    margin-top: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #5A6D62;
+    font-style: italic;
+}
+
+/* Responsive override */
+@media screen and (max-width: 1024px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4,
+    #section-5,
+    #section-6,
+    #section-7,
+    #section-8 {
+        width: 55%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4,
+    #section-5,
+    #section-6,
+    #section-7,
+    #section-8 {
+        display: none;
+    }
+}

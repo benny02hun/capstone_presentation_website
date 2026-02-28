@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual's States of Depression — HMM</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../preprocessing/chapter.css">
+    <!-- Page-specific overrides -->
+    <link rel="stylesheet" href="hmm.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html#sections-nav" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Individual's States of Depression</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Chapter 4</h4>
+                    <h1>Individual's States of Depression Over Time</h1>
+                    <p>The PCA section revealed that depressed individuals aren't one homogeneous group. But both phenotypes are still <em>static</em> — an average across four months. Depression fluctuates. Can we track the underlying physiological state as it shifts day by day?</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: The Question PCA Couldn't Answer -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>The Question PCA Couldn't Answer</h3>
+                    <p>The PCA section revealed something genuinely surprising: depressed individuals aren't one homogeneous group. Some look physiologically resilient. Others show profound dysregulation across heart rate, activity, and sleep simultaneously.</p>
+                    <p>But here's what's been quietly bothering me about that finding.</p>
+                    <p>Both of those phenotypes are still <em>static</em>. They describe what someone looked like <em>on average</em> over four months. And depression isn't a static experience — it fluctuates. People have good days and bad days, good weeks and terrible weeks. Someone might spend three weeks relatively functional and then crash for two weeks straight.</p>
+                    <p>So the lingering question is: <strong>are the Resilient and Dysregulated profiles permanent traits, or are they shifting states that people move in and out of?</strong></p>
+                    <p>And if they're shifting states — how long do people typically stay in each one? How easily do they fall back into dysregulation? A regression can't answer this. PCA can't answer this. We need a model that thinks in <em>sequences</em>.</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Hidden Markov Model? -->
+            <div id="section2">
+                <div class="unit">
+                    <h3>Hidden Markov Model?</h3>
+                    <p>The name sounds intimidating. The idea is actually pretty intuitive.</p>
+                    <p>Imagine you're watching someone's Fitbit data stream by, day after day. On some days they take 8,000 steps, sleep solidly, heart rate is low. On other days they barely move, sleep erratically, heart racing despite doing nothing. You can <em>see</em> these patterns — but what's causing them?</p>
+                    <p>A Hidden Markov Model assumes that underneath the observable data (steps, heart rate, sleep), there's a small number of <strong>hidden states</strong> — distinct physiological modes the person is operating in. You can't observe them directly, but you can infer them from the data.</p>
+                    <p>The "Markov" part means what state you're in today depends only on what state you were in yesterday — not on the entire history. The model learns two things simultaneously:</p>
+                    <ul>
+                        <li>What does each hidden state <em>look like</em> in terms of the observed features?</li>
+                        <li>How likely is a person to <em>transition</em> from one state to another on any given day?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3: Inputting the Features -->
+            <div id="section3">
+                <div class="unit">
+                    <h3>Inputting the Features</h3>
+                    <p>We focused on three core features for the HMM — daily steps, minutes in bed, and average heart rate. We called this the <strong>"Physiological Triangle"</strong>: one feature for activity, one for sleep opportunity, one for cardiovascular load.</p>
+                    <p>Why just three? Partly for interpretability — the more features you add, the harder the states become to understand clinically. But also because we verified that these three features are largely independent of each other (correlations near zero), which means each one is genuinely contributing different information to the state classification rather than just repeating the same signal.</p>
+                    <p>We ran the model on the <strong>937 case individuals</strong> in the time series dataset, testing solutions with 2 through 6 states and selecting the one that best balanced fit and stability.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: The Three States -->
+            <div id="section4">
+                <div class="unit">
+                    <h3>Results: A 3-State Solution</h3>
+                    <p>The model converged on a <strong>3-state solution</strong>.</p>
+                    <p>Before I describe them — one honest caveat upfront. One of the three states turned out to be less about physiology and more about data quality. I'll explain why that actually matters rather than being a flaw.</p>
+                    <p><strong>🟢 State 2 — "Active / Healthy"</strong><br>6,604 steps/day · 7h 31min in bed · 70.9 bpm<br>This is the state that looks like a good day. High activity, decent sleep, low resting heart rate. This state occupied about <strong>38.5%</strong> of days.</p>
+                    <p><strong>🔴 State 1 — "Agitated / Sedentary"</strong><br>3,943 steps/day · 7h 15min in bed · 84.4 bpm<br>Low activity but <em>high</em> heart rate — almost 14 bpm higher than Active, despite barely moving. This captures a <strong>decoupling</strong> of heart rate and activity: the body is sedentary, but the cardiovascular system is running hot. A signature of physiological stress, sustained anxiety, or autonomic dysregulation. This was the <strong>most common state (40.6%)</strong>.</p>
+                    <p><strong>⬜ State 0 — "Low Adherence / Baseline"</strong><br>5,328 steps/day · 7h 41min in bed · [missing]<br>State 0 showed a 99.99% rate of missing heart rate data — essentially flagging days when the Fitbit wasn't fully worn. Not a physiological state, but the <em>pattern</em> of when someone falls into it is itself behavioral information.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: Agitated State Deep Dive -->
+            <div id="section5">
+                <div class="unit">
+                    <h3>The Decoupling Signal</h3>
+                    <p>The Agitated state deserves a closer look, because what it captures is genuinely counterintuitive at first glance.</p>
+                    <p>In healthy physiology, heart rate and activity are coupled — your heart rate goes up when you're moving, down when you're resting. What the Agitated state shows is a <strong>decoupling</strong> of that relationship: the body is sedentary, but the cardiovascular system is running hot anyway.</p>
+                    <p>That's not from exercise. That kind of internal arousal comes from sustained anxiety, rumination, or autonomic dysregulation — the body is in a stress response even while doing nothing physically.</p>
+                    <p>The clinical literature calls this "autonomic inflexibility" — and it's been proposed as a biomarker of depression severity. Here, for the first time, we're seeing it emerge organically from unsupervised analysis of wearable data.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: Your Depression as a Timeline -->
+            <div id="section6">
+                <div class="unit">
+                    <h3>Your Depression as a Timeline</h3>
+                    <p>Once we had the state assignments, we computed three metrics for each person — excluding State 0 days:</p>
+                    <p><strong>Burden</strong> — what proportion of valid days did they spend in the Agitated state?</p>
+                    <p><strong>Episode Duration</strong> — when they entered Agitated, how long did they typically stay?</p>
+                    <p><strong>Relapse Risk</strong> — on any given Active day, how likely were they to transition back into Agitated the next day?</p>
+                </div>
+            </div>
+
+            <!-- Section 7: Distribution Histograms -->
+            <div id="section7">
+                <div class="unit">
+                    <h3>The Stickiness of Physiological States</h3>
+                    <p>The Burden distribution is the one that stopped me when I first saw it.</p>
+                    <p>It's not a bell curve. It's <strong>bimodal</strong> — spiking at both ends, near 0 and near 1, with very few people in the middle.</p>
+                    <p>Most depressed individuals spent either <em>almost all</em> of their valid days in the Active state, or <em>almost all</em> of them in the Agitated state. Very few oscillated freely between the two.</p>
+                    <p>The physiological state is <strong>sticky</strong>. Once someone settles into the Agitated pattern, they tend to stay there. This isn't how we usually think about mood fluctuations, which we imagine as relatively fluid. But the <em>physiological</em> substrate appears to have strong inertia.</p>
+                    <p>Episode Duration reinforces this — a long tail of individuals with episodes exceeding 100 days. And Relapse Risk? Most had a daily transition probability under 5%, but a small subgroup showed rates above 15% — genuinely fragile "functional" states.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: The Surprising Demographics -->
+            <div id="section8">
+                <div class="unit">
+                    <h3>The Surprising Demographics</h3>
+                    <p>When we ran a logistic regression to see who was more likely to end up in the Chronic/Dysregulated phenotype, two findings surprised me.</p>
+                    <p><strong>Younger age predicted more dysregulation</strong>, not less. For every standard deviation increase in age, the likelihood of being Chronic dropped by about 45%. One interpretation: older adults may have more established daily routines that provide a structural scaffold, keeping their physiology anchored even during depressive episodes.</p>
+                    <p><strong>Female sex was also a significant predictor</strong> of the Chronic phenotype (OR = 0.55 for males). The dysregulated profile appears more prevalent in the female cohort.</p>
+                    <p>When we tested whether these findings were just a proxy for worse device adherence — the answer was no. Non-wear rates were statistically uniform across age and sex. The physiological signal is real.</p>
+                </div>
+            </div>
+
+            <!-- Section 9: Clinical Interpretation -->
+            <div id="section9">
+                <div class="unit">
+                    <h3>Clinical Interpretation</h3>
+                    <p>The HMM reframes how we might think about monitoring and treating depression.</p>
+                    <p>Standard clinical follow-up tends to be episodic — a check-in every few weeks. But if physiological state is sticky, and if the transition from Active to Agitated happens gradually, there's a window of early warning that wearables could potentially capture <em>before</em> a patient even reports feeling worse.</p>
+                    <p>The <strong>Relapse Risk</strong> metric is particularly interesting. An individual with a relapse risk of 15% — one who appears to be doing well — is actually in a much more precarious position than their current state suggests. Identifying those individuals proactively is exactly the kind of precision psychiatry this project was motivated by.</p>
+                    <p>These are patterns, not predictions. But the patterns are consistent, interpretable, and demographically validated — more than wearable depression research has typically been able to claim from a dataset this size.</p>
+                </div>
+            </div>
+
+            <!-- Section 10: The Remaining Question -->
+            <div id="section10">
+                <div class="unit">
+                    <h3>Takeaway</h3>
+                    <p>The HMM tells us that some people get stuck in the Agitated state for a very long time. But it describes states in broad strokes: high heart rate, low steps, disrupted sleep.</p>
+                    <p>What's actually happening inside the body during those periods? Is the physiological system just running at a different level, or is something more fundamental breaking down in how these systems talk to each other?</p>
+                    <p>That's what the next section starts to unpack.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <a href="../lstm/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Next</h4>
+                <p>Do Physical Routines "Wander"? — LSTM Autoencoder →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">🔗</div>
+                <span class="nav-unit-title">States</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">📊</div>
+                <span class="nav-unit-title">Dynamics</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-three">
+                <div class="nav-tile-icon">💡</div>
+                <span class="nav-unit-title">Impact</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Radar → Question Mark -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="question-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: HMM Diagram -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="hmm-diagram-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Physiological Triangle -->
+        <div class="visualization-section" id="section-3">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="triangle-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Three State Cards -->
+        <div class="visualization-section" id="section-4">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="states-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: HR-Activity Decoupling -->
+        <div class="visualization-section" id="section-5">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="decouple-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: 120-day Timeline -->
+        <div class="visualization-section" id="section-6">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="timeline-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Distribution Histograms -->
+        <div class="visualization-section" id="section-7">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="distributions-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Age Density Plot -->
+        <div class="visualization-section" id="section-8">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="demographics-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Two-Path Diagram -->
+        <div class="visualization-section" id="section-9">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="clinical-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: Transition -->
+        <div class="visualization-section" id="section-10">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="transition-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="hmm.js"></script>
+</body>
+
+</html>

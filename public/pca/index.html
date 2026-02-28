@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unmasking Different Types of Depression — PCA</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../preprocessing/chapter.css">
+    <!-- Page-specific overrides -->
+    <link rel="stylesheet" href="pca.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html#sections-nav" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Unmasking Different Types of Depression</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Chapter 3</h4>
+                    <h1>Unmasking Different Types of Depression</h1>
+                    <p>The regression found something real but unsatisfying. Yes, depressed individuals show slightly more erratic patterns — but with massive overlap. What if averaging across all 588 individuals is <em>the problem</em>?</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: Why Averaging Fails -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>Why Averaging Fails</h3>
+                    <p>In the last section, we found something real but unsatisfying. Yes, depressed individuals show slightly more erratic heart rates and sleep patterns on average. But the overlap between groups was enormous — and the effect sizes were small.</p>
+                    <p>Here's the question that kept nagging at me: <em>what if averaging across all 588 depressed individuals is actually the problem?</em></p>
+                    <p>Depression is clinically described as a heterogeneous condition — meaning it genuinely presents differently in different people. One person might be sleeping 12 hours a day and barely leaving bed. Another might be sleeping 5 hours, heart racing, wired but exhausted. If we lump them together and take the average, these two opposite patterns cancel each other out — and we're left with a mean that doesn't accurately represent anyone in the group.</p>
+                    <p>What we need is a way to look <em>within</em> the depressed group and ask: are there meaningful subtypes hiding inside?</p>
+                </div>
+            </div>
+
+            <!-- Section 2: PCA Explanation -->
+            <div id="section2">
+                <div class="unit">
+                    <h3>Principal Component Analysis (PCA)</h3>
+                    <p>With 15 behavioral features per person, visualizing or clustering the data directly is unwieldy. This is where <strong>Principal Component Analysis (PCA)</strong> comes in.</p>
+                    <p>PCA is one of those techniques that sounds more intimidating than it is. The core idea is this: if you have many features that are correlated with each other — and behavioral features often are, since someone who walks a lot also tends to burn more calories and have a lower resting heart rate — you can mathematically combine them into a smaller set of underlying "axes" that capture most of the meaningful variation in the data.</p>
+                    <p>Think of it like a shadow. If you hold a 3D object up to a light, the shadow on the wall is a 2D projection that still captures a lot of the object's shape. PCA finds the best angles to project from — the ones that preserve the most information.</p>
+                    <p>Each resulting axis is called a <strong>principal component (PC)</strong>. The first PC captures the most variance in the data, the second captures the most of what's left, and so on.</p>
+                    <p>Crucially, we ran PCA <strong>only on the 588 depressed individuals</strong> — not on the controls. We wanted the resulting axes to reflect the structure of variation <em>within</em> depression specifically, not general population variation. The controls were projected onto this space afterward as a reference baseline.</p>
+                </div>
+            </div>
+
+            <!-- Section 3: Scree Plot -->
+            <div id="section3">
+                <div class="unit">
+                    <h3>Deciding the Number of Components</h3>
+                    <p>The tricky part of PCA is deciding how many components are actually meaningful versus just capturing noise.</p>
+                    <p>We used two criteria simultaneously. First, we looked at the <strong>scree plot</strong> — a bar chart showing how much variance each component explains — and identified the "elbow," the point where adding another component stops giving you much additional information. Second, we required the retained components to collectively explain at least <strong>75% of the total variance</strong> in the data.</p>
+                    <p>Both criteria pointed to keeping <strong>four components</strong>, which together captured <strong>79.3%</strong> of the variance.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Bootstrap Validation -->
+            <div id="section4">
+                <div class="unit">
+                    <h3>Are These Components Real?</h3>
+                    <p>Just because four components explain a lot of variance doesn't mean they represent real biological patterns rather than statistical noise. To test this, we ran a <strong>bootstrap validation</strong>: we randomly resampled the case cohort 500 times and re-ran PCA each time. A component was considered genuinely robust if the same features dominated it across more than 95% of those resamples.</p>
+                    <p>PC1 and PC2 passed with <strong>100% stability</strong>. PC3 and PC4 were somewhat less stable in their exact rotation but consistently captured the same subspace — the sleep and sedentary behavior dimension. All four were retained.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: PCA Results -->
+            <div id="section5">
+                <div class="unit">
+                    <h3>The Four Axes of Depression</h3>
+                    <p>Once you run PCA, the components need interpretation — they're mathematical constructs, not labeled categories. Looking at which original features load most heavily onto each component tells you what biological dimension it's capturing.</p>
+                    <p><strong>PC1 — The Cardio-Autonomic Axis (~40% of variance)</strong><br>Dominated by heart rate metrics — mean, minimum, quartiles. This axis essentially captures how high or low someone's cardiovascular baseline sits.</p>
+                    <p><strong>PC2 — Activity Intensity (~22% of variance)</strong><br>Driven by peak step counts and very active minutes. This axis captures whether someone has bursts of vigorous physical activity in their daily life.</p>
+                    <p><strong>PC3 &amp; PC4 — Sleep-Sedentary Regulation (~17% combined)</strong><br>These two components together capture the interplay between sleep duration and sedentary behavior — how much time someone spends in bed versus sitting still while awake.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: Finding Clusters -->
+            <div id="section6">
+                <div class="unit">
+                    <h3>Finding the Clusters</h3>
+                    <p>With four components per person, we now had a compressed representation of each depressed individual's physiological profile. The next question: do people naturally cluster into distinct groups within this space?</p>
+                    <p>We used <strong>Gaussian Mixture Models (GMM)</strong> — a clustering technique that, unlike simpler methods, doesn't assume all clusters are the same size or shape. It fits probabilistic "blobs" to the data and assigns each person a cluster membership.</p>
+                    <p>We tested solutions ranging from 2 to 6 clusters. For each, we evaluated the <strong>Bayesian Information Criterion (BIC)</strong>, which rewards good fit while penalizing unnecessary complexity, and <strong>bootstrap stability</strong> measured by the Adjusted Rand Index (ARI).</p>
+                    <p>The answer was unambiguous. <strong>Two clusters</strong> gave the lowest BIC score (8763.70 vs. 8797.10 for three clusters) and the highest stability (ARI = 0.614). Three clusters and above showed poor stability (ARI = 0.355), suggesting any further splitting was just drawing artificial lines.</p>
+                </div>
+            </div>
+
+            <!-- Section 7: The Two Phenotypes -->
+            <div id="section7">
+                <div class="unit">
+                    <h3>The Two Phenotypes</h3>
+                    <p>When we projected these two clusters back into the original feature space and compared them against the control baseline — adjusting for age and sex — the contrast was striking.</p>
+                    <p><strong>Cluster C0 — The "Resilient" Phenotype (N = 444)</strong></p>
+                    <blockquote><em>"Depressed, but physiologically holding it together."</em></blockquote>
+                    <p>Despite their diagnosis, this group's wearable metrics were largely indistinguishable from — or in some cases <em>better than</em> — healthy controls. Their resting heart rate was actually slightly lower than controls (76.1 vs. 77.8 bpm). Their daily step counts were higher. Sleep duration was preserved.</p>
+                    <p><strong>Cluster C1 — The "Dysregulated" Phenotype (N = 144)</strong></p>
+                    <blockquote><em>"A system under genuine physiological strain."</em></blockquote>
+                    <p>Relative to controls: resting heart rate elevated by <strong>+6.8 bpm</strong> (84.6 vs. 77.8), about <strong>1,800 fewer steps per day</strong>, <strong>186 more minutes of sedentary time</strong>, and severely disrupted sleep.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: The Masking Effect -->
+            <div id="section8">
+                <div class="unit">
+                    <h3>The Masking Effect</h3>
+                    <p>Here's the punchline of this entire section, and honestly the finding I'm most proud of.</p>
+                    <p>When we ran the between-group regression in the previous section, we were looking at all 588 depressed individuals together. The Resilient group (C0) has <em>above-average</em> activity and <em>low</em> heart rate. The Dysregulated group (C1) has <em>below-average</em> activity and <em>high</em> heart rate. Average them together, and you get... roughly normal.</p>
+                    <p>This is what's called a <strong>phenotypic masking effect</strong>. The very reason the regression found only small differences wasn't because depression has a weak behavioral signal — it's because depression has <em>at least two opposite behavioral signals</em> that were being averaged into mush.</p>
+                    <p>The Dysregulated phenotype is carrying a substantial physiological burden. But that burden was invisible at the population level until we looked inside the group.</p>
+                </div>
+            </div>
+
+            <!-- Section 9: Demographics -->
+            <div id="section9">
+                <div class="unit">
+                    <h3>Who Is More Likely to Be Dysregulated?</h3>
+                    <p>When we examined the demographics of the two clusters, the Dysregulated phenotype was significantly more common in <strong>younger participants</strong> and in <strong>females</strong>.</p>
+                    <p>Counterintuitively, older depressed adults were more likely to fall into the Resilient cluster — not because depression is easier for them, but possibly because physiological routines consolidate and stabilize with age.</p>
+                    <p>These demographic patterns deserve cautious interpretation — they don't mean depression is "worse" in younger women, only that its physiological expression in wearable data is different. But they do suggest that the same diagnosis can manifest through very different biological channels depending on who's experiencing it.</p>
+                </div>
+            </div>
+
+            <!-- Section 10: Transition -->
+            <div id="section10">
+                <div class="unit">
+                    <blockquote><em>"Depression isn't one thing. At least two distinct physiological profiles exist within the depressed population — one that looks surprisingly 'healthy' by wearable metrics, and one that shows profound multi-system dysregulation.</em></blockquote>
+                    <blockquote><em>But both of these are still static snapshots — an average of four months collapsed into a single profile. What happens when we actually watch how these states evolve over time, day by day?"</em></blockquote>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <a href="../hmm/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Next</h4>
+                <p>Individual's States of Depression — HMM →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">🔬</div>
+                <span class="nav-unit-title">Analysis</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">🧬</div>
+                <span class="nav-unit-title">Clusters</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-three">
+                <div class="nav-tile-icon">💡</div>
+                <span class="nav-unit-title">Impact</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Recap violin → question mark -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-recap">
+                    <svg id="recap-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: PCA Shadow Projection -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-projection">
+                    <svg id="projection-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Scree Plot -->
+        <div class="visualization-section" id="section-3">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-scree">
+                    <svg id="scree-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Bootstrap Validation -->
+        <div class="visualization-section" id="section-4">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-bootstrap">
+                    <svg id="bootstrap-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Four Components -->
+        <div class="visualization-section" id="section-5">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-components">
+                    <svg id="components-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: BIC + ARI -->
+        <div class="visualization-section" id="section-6">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-bic">
+                    <svg id="bic-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Radar Chart — Two Phenotypes -->
+        <div class="visualization-section" id="section-7">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-radar">
+                    <svg id="radar-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Masking Effect -->
+        <div class="visualization-section" id="section-8">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-masking">
+                    <svg id="masking-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Demographics -->
+        <div class="visualization-section" id="section-9">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-demographics">
+                    <svg id="demographics-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: Transition -->
+        <div class="visualization-section" id="section-10">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-transition">
+                    <svg id="transition-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="pca.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Preprocessing — Depression: Reinvestigated</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../chapter.css">
+    <!-- Page-specific overrides -->
+    <link rel="stylesheet" href="advanced.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Preprocessing Data
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Advanced Preprocessing</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Preprocessing Data</h4>
+                    <h1>Advanced Preprocessing</h1>
+                    <p>How we handled missing data, balanced the cohort, and arrived at a clean, analysis-ready dataset.</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: KNN Imputation Intro -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>Stratified K-Nearest Neighbor Imputation</h3>
+                    <p>After flagging physiologically implausible values — like a resting heart rate of 9 bpm or 90,000 steps in a day — we set them to missing. But missingness also arises naturally: participants forgot to charge their Fitbit, left it at home, or simply stopped wearing it for a few days. Before modeling, we need principled estimates for these gaps.</p>
+                    <p>We used K-Nearest Neighbor (KNN) imputation, but with a twist. Rather than finding the <em>k</em> most similar people across the entire cohort, we first stratified participants into groups by age, biological sex, and baseline activity level (low / medium / high, defined by step-count tertiles within each age group). Within each stratum, we then ran KNN with <em>k</em>&nbsp;=&nbsp;5, meaning each missing value was estimated from the 5 most similar individuals who shared the same demographic and activity profile.</p>
+                    <p>Why stratify first? Because a 25-year-old high-activity male and a 70-year-old low-activity female have very different "normal" — borrowing across those groups would introduce systematic bias rather than reduce it.</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Short Gaps -->
+            <div id="section2">
+                <div class="unit">
+                    <h3><span class="step-num">①</span> Short Gaps (≤ 2 Days) → Linear Interpolation</h3>
+                    <p>If someone missed their Fitbit sync for a day or two, their neighbors in time are the best guess for what happened. We fill these brief gaps by drawing a straight line between the last observed value before the gap and the first observed value after it.</p>
+                </div>
+            </div>
+
+            <!-- Section 3: Longer Gaps -->
+            <div id="section3">
+                <div class="unit">
+                    <h3><span class="step-num">②</span> Longer Gaps → Personal Median Imputation</h3>
+                    <p>For stretches longer than two days, linear interpolation would project too far and risk inventing an unrealistic trend. Instead, we replace the missing values with that individual's own median for the feature — computed from all their valid days.</p>
+                    <p>This keeps imputed values anchored to the person's personal baseline rather than the population average. Given how widely behavioral patterns vary between individuals — one person's "active day" might be another's "rest day" — this distinction matters considerably.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Near-complete Missingness -->
+            <div id="section4">
+                <div class="unit">
+                    <h3><span class="step-num">③</span> Near-Complete Missingness → Cohort-Level Fallback</h3>
+                    <p>In rare cases where a participant had almost no valid data for a feature at all, we fell back on the cohort-level median as a last resort — purely to prevent downstream modeling failures that require complete inputs.</p>
+                    <p>But here's the key insight: we don't pretend this is real data. Alongside every imputed value, we retained a separate binary missingness flag for each feature and day. The pattern of <em>when</em> someone stops wearing their device is itself a behavioral signal worth preserving — someone who consistently removes their Fitbit at night, or stops wearing it entirely after their diagnosis, is telling us something about their psychological state that the imputed numbers alone cannot capture.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: PSM Intro -->
+            <div id="section5">
+                <div class="unit">
+                    <h3>Propensity Score Matching</h3>
+                    <p>After all filtering and imputation, we had 677 cases and 3,742 controls (a ratio of roughly 1:5.5). That imbalance matters: if depressed individuals in our dataset happen to be younger, more female, or from a different racial background than our controls, then any behavioral differences we find downstream might just be reflecting those demographic differences rather than depression itself.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: PSM Mechanics -->
+            <div id="section6">
+                <div class="unit">
+                    <p>This is where Propensity Score Matching (PSM) comes in.</p>
+                    <p>The core idea is straightforward: for each depressed individual, find a control who looks demographically similar. We formalize "looks similar" by fitting a logistic regression that predicts the probability of being in the depression group based on age, sex, race, and ethnicity. This predicted probability is called the <em>propensity score</em>. Intuitively, it's a single number summarizing how much a person "resembles" a typical depression case based on their demographics alone.</p>
+                    <p>We then match each case to up to 3 controls with a similar propensity score, using a caliper (a maximum allowable distance) to ensure we only accept close matches. Cases that couldn't find a sufficiently similar control were discarded entirely, rather than risk a poor match that would reintroduce the very bias we're trying to remove.</p>
+                </div>
+            </div>
+
+            <!-- Section 7: PSM Result -->
+            <div id="section7">
+                <div class="unit">
+                    <p>The result: <strong>588 cases</strong> and <strong>1,760 matched controls</strong>.</p>
+                    <p>After matching, the two groups are now statistically comparable on age, sex, race, and ethnicity. Any behavioral differences we observe from this point forward can be attributed more confidently to depression status rather than to the demographic composition of the groups.</p>
+                    <p>One small but important note: the fact that we lost relatively few cases (677 → 588) tells us that the <em>All of Us</em> cohort had good common support — meaning there were enough demographically similar controls available to find reasonable matches for most depressed individuals. That's a sign of a well-powered, diverse dataset, and it strengthens the validity of everything that follows.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: Final Population -->
+            <div id="section8">
+                <div class="unit">
+                    <h3>Final Population-Level Characteristics</h3>
+                    <p>Ka-boom! Here's the final summary of the population-level characteristics after all that filtering, imputation, and matching.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <a href="../features/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Next</h4>
+                <p>Extracting the Features →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">🧩</div>
+                <span class="nav-unit-title">KNN Imputation</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">⚖️</div>
+                <span class="nav-unit-title">Propensity Score Matching</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-three">
+                <div class="nav-tile-icon">📊</div>
+                <span class="nav-unit-title">Final Population Characteristics</span>
+            </div>
+        </div>
+
+        <!-- Section 1: KNN Overview Viz -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-knn-overview">
+                    <svg id="knn-overview-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Short Gaps Viz -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-short-gap">
+                    <svg id="short-gap-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Longer Gaps Viz -->
+        <div class="visualization-section" id="section-3">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-long-gap">
+                    <svg id="long-gap-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Missingness Flag Viz -->
+        <div class="visualization-section" id="section-4">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-missingness">
+                    <svg id="missingness-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: PSM Imbalance Viz -->
+        <div class="visualization-section" id="section-5">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-psm-before">
+                    <svg id="psm-before-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: PSM Matching Anim -->
+        <div class="visualization-section" id="section-6">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-psm-matching">
+                    <svg id="psm-matching-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: PSM Result Viz -->
+        <div class="visualization-section" id="section-7">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-psm-result">
+                    <svg id="psm-result-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Population Characteristics -->
+        <div class="visualization-section" id="section-8">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-population">
+                    <svg id="population-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="advanced.js"></script>
+</body>
+
+</html>

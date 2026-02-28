@@ -1,0 +1,268 @@
+/* ===================================================================
+   Filtering — Page-specific styles
+   =================================================================== */
+
+/* Override chapter.css for additional viz sections */
+#section-1,
+#section-2,
+#section-3,
+#section-4 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Criteria list styling */
+.criteria-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0;
+}
+
+.criteria-list li {
+    position: relative;
+    padding: 0.7rem 0 0.7rem 1.6rem;
+    font-size: 1.45rem;
+    color: var(--ch-text);
+    line-height: 1.75;
+}
+
+.criteria-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.05rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ch-link);
+}
+
+.criteria-list li strong {
+    color: var(--ch-heading);
+}
+
+/* Viz hint text (outside the box) */
+.viz-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    color: #5A6D62;
+    text-align: center;
+    margin: 0 0 0.4rem 0;
+    font-style: italic;
+    letter-spacing: 0.02em;
+}
+
+/* ─── Exclusion Summary ─── */
+.exclusion-summary {
+    text-align: center;
+    margin-top: 0.6rem;
+}
+
+.summary-toggle {
+    background: rgba(45, 122, 79, 0.08);
+    border: 1.5px solid rgba(45, 122, 79, 0.25);
+    color: #2D7A4F;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.summary-toggle:hover {
+    background: rgba(45, 122, 79, 0.16);
+    border-color: #2D7A4F;
+}
+
+.summary-content {
+    display: none;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0.7rem;
+    padding: 0.8rem;
+    background: #F8FBF9;
+    border-radius: 12px;
+    border: 1px solid #E2F2E8;
+    text-align: left;
+}
+
+.summary-cat {
+    flex: 1;
+    min-width: 140px;
+    max-width: 180px;
+}
+
+.summary-cat h5 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.3rem 0;
+}
+
+.summary-cat ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.summary-cat li {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: #2C3930;
+    line-height: 1.6;
+    padding: 0.1rem 0;
+}
+
+.summary-code {
+    font-size: 0.6rem;
+    color: #5A6D62;
+    opacity: 0.6;
+}
+
+/* ─── Inclusion Table ─── */
+.inclusion-table-wrapper {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.table-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1B4332;
+    text-align: center;
+    margin: 0 0 0.3rem 0;
+}
+
+.table-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #5A6D62;
+    text-align: center;
+    margin: 0 0 1.2rem 0;
+}
+
+.inclusion-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+}
+
+.inclusion-table thead th {
+    background: #E8F5EC;
+    color: #1B4332;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 2px solid #A8D6B2;
+}
+
+.inclusion-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.inclusion-table tbody tr:hover {
+    background: rgba(76, 175, 80, 0.06);
+}
+
+.inclusion-table tbody td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid #E2F2E8;
+    color: #2C3930;
+}
+
+.inclusion-table .row-num {
+    color: #2D7A4F;
+    font-weight: 600;
+    width: 2rem;
+    text-align: center;
+}
+
+.inclusion-table .row-name {
+    font-weight: 500;
+}
+
+.inclusion-table .row-code {
+    font-size: 0.75rem;
+    color: #5A6D62;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* D3 Tooltip */
+.viz-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(27, 67, 50, 0.92);
+    color: #F0F9F4;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    max-width: 240px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    white-space: normal;
+}
+
+.viz-tooltip.visible {
+    opacity: 1;
+}
+
+.viz-tooltip .tooltip-category {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(240, 249, 244, 0.6);
+    margin-bottom: 0.2rem;
+}
+
+.viz-tooltip .tooltip-name {
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.viz-tooltip .tooltip-code {
+    font-size: 0.7rem;
+    color: rgba(240, 249, 244, 0.5);
+    margin-top: 0.15rem;
+}
+
+/* Responsive override */
+@media screen and (max-width: 1024px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4 {
+        width: 55%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4 {
+        display: none;
+    }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparing Healthy vs. Depressed — Depression: Reinvestigated</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../preprocessing/chapter.css">
+    <!-- Page-specific overrides -->
+    <link rel="stylesheet" href="regression.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html#sections-nav" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Between Group Comparison</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Chapter 2</h4>
+                    <h1>Between Group Comparison</h1>
+                    <p>We have 588 people with depression and 1,760 matched controls. They're demographically comparable. They all wore Fitbits for four months. Just as a heads up, we are using aggregated features here.</p>
+                    <p>So, do they actually behave differently?</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: The Question -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>The Question</h3>
+                    <p>This section is the most straightforward part of the project. Before any fancy modeling, I just wanted to look at the two groups side by side and ask: <em>is there a measurable difference in how these people move, sleep, and their heart beats?</em></p>
+                </div>
+            </div>
+
+            <!-- Section 2: Methods -->
+            <div id="section2">
+                <div class="unit">
+                    <h3>Methods</h3>
+                    <p>For each of the 15 behavioral features, we ran a regression model that asked: <em>after accounting for age and sex, how different is this feature between the depressed and control groups?</em></p>
+                    <p>We didn't just compare raw averages. Raw averages can be misleading — if the depressed group happens to be slightly older on average, older people naturally have lower step counts, so any activity difference might just be an age effect rather than a depression effect. By adjusting for age and sex statistically, we isolate what's specifically associated with depression.</p>
+                </div>
+            </div>
+
+            <!-- Section 3: Methods continued -->
+            <div id="section3">
+                <div class="unit">
+                    <p>We also ran a first-pass non-parametric test (Mann-Whitney U) that doesn't assume anything about the shape of the data distributions — just to make sure our regression results weren't sensitive to those assumptions. They weren't.</p>
+                    <p>One more thing: with 15 features, if we set a significance threshold of p < 0.05, we'd expect roughly one false positive by chance alone. To guard against this, we applied <strong>Benjamini-Hochberg False Discovery Rate correction</strong>, a standard procedure that adjusts p-values upward to account for the number of tests run simultaneously. Only features surviving this stricter threshold (q < 0.05) were considered genuinely significant.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Age subgroup analysis -->
+            <div id="section4">
+                <div class="unit">
+                    <p>We repeated the entire analysis within four age subgroups: <strong>Young (18–35)</strong>, <strong>Early Middle (36–49)</strong>, <strong>Late Middle (50–64)</strong>, and <strong>Older (65+)</strong>, and separately within female and male groups, to see whether the depression signal looked different across demographics.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: Results — The Big Finding -->
+            <div id="section5">
+                <div class="unit">
+                    <h3>Results</h3>
+                    <p>The results were honestly more subtle than I expected.</p>
+                    <p><strong>The clearest signal was in variability, not averages.</strong></p>
+                    <p>The features that most reliably separated depressed from healthy individuals weren't the average values. They were the <em>standard deviations</em>, which measure how much a person's numbers bounce around from day to day.</p>
+                    <p>Three features stood out as actually significant after correction.</p>
+                    <p>Depressed individuals had more erratic daily resting heart rates. Their heart rate didn't just sit at a different level; it swung around more from one day to the next.</p>
+                    <p>The depressed group also showed much more variation in how long they spent in bed each night. Some nights long, some short, with less of a regular pattern.</p>
+                    <p>And depressed individuals spent about 37 more minutes per day sitting or lying still, on average.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: Violin plots — overlap -->
+            <div id="section6">
+                <div class="unit">
+                    <p>But look at these violin plots carefully. Yes, the depressed group sits slightly higher. The difference is real and statistically robust. But the two distributions overlap <em>enormously</em>. The effect sizes are small-to-moderate (Cohen's d ≈ 0.23–0.24). You could not look at a single person's heart rate variability and reliably tell whether they have depression.</p>
+                    <p>This is the first hint that depression doesn't announce itself cleanly in the average behavioral data.</p>
+                </div>
+            </div>
+
+            <!-- Section 7: Mean HR tells us nothing -->
+            <div id="section7">
+                <div class="unit">
+                    <p><strong>Mean heart rate told us almost nothing.</strong> The average resting heart rate was nearly identical between groups: <strong>77.09 bpm</strong> for controls, <strong>77.47 bpm</strong> for cases. Not statistically significant after correction. Same story for mean sleep duration and mean step count.</p>
+                    <p>What the depressed group showed wasn't a uniformly slower heart or less sleep. It was <em>more erratic</em> patterns of both.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: Demographics comparison -->
+            <div id="section8">
+                <div class="unit">
+                    <h3>Comparison Between Different Demographics</h3>
+                    <p>When we broke the analysis down by age group, an interesting pattern emerged.</p>
+                    <p><strong>Young and Early Middle adults showed almost nothing.</strong> No features survived FDR correction in either of those groups. For people under 50, wearable data alone doesn't cleanly separate depressed from non-depressed.</p>
+                    <p><strong>Late Middle (50–64) and Older adults (65+) showed the clearest signal.</strong> Both groups had significantly more erratic heart rates and more inconsistent sleep. In the Older group specifically, activity differences also showed up: depressed older adults took about <strong>794 fewer steps per day</strong> and spent more time sitting still.</p>
+                    <p>The sex-based breakdown told a different story depending on who you looked at. In <strong>females</strong>, depression was mostly tied to irregular heart rates, inconsistent sleep, and more sedentary time. In <strong>males</strong>, the pattern shifted toward reduced physical activity: significantly fewer steps, lower peak activity, and again more variable sleep.</p>
+                    <p>In other words: <em>depression's behavioral fingerprint is not the same in everyone.</em></p>
+                </div>
+            </div>
+
+            <!-- Section 9: Takeaway -->
+            <div id="section9">
+                <div class="unit">
+                    <h3>Takeaway</h3>
+                    <p>So, can we detect depression from a Fitbit?</p>
+                    <p>At the population level, there are real, statistically significant differences. Depressed individuals do show more erratic heart rates, more variable sleep, and more sedentary behavior on average.</p>
+                    <p>But "statistically significant" and "clinically useful" are not the same thing. The effect sizes are small. The overlaps are massive. If you handed me your Fitbit data, I could not tell you whether you have depression.</p>
+                    <p>And this is actually pointing at something important, something the next section starts to unpack.</p>
+                </div>
+            </div>
+
+            <!-- Section 10: Transition -->
+            <div id="section10">
+                <div class="unit">
+                    <blockquote><em>"Averaging across 588 depressed people may be hiding more than it reveals. What if depression doesn't look the same in all of them?"</em></blockquote>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <a href="../pca/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Next</h4>
+                <p>Unmasking Different Types of Depression — PCA →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">📊</div>
+                <span class="nav-unit-title">Methods</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">🎻</div>
+                <span class="nav-unit-title">Results</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-three">
+                <div class="nav-tile-icon">👥</div>
+                <span class="nav-unit-title">Demographics</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Two silhouettes — Case vs Control -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-silhouettes">
+                    <svg id="silhouettes-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Feature comparison table — populating rows -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-table">
+                    <svg id="table-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: FDR correction visual -->
+        <div class="visualization-section" id="section-3">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-fdr">
+                    <svg id="fdr-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Age subgroup breakdown -->
+        <div class="visualization-section" id="section-4">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-agegroups">
+                    <svg id="agegroups-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Top 3 significant features — bar chart with β values -->
+        <div class="visualization-section" id="section-5">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-top3">
+                    <svg id="top3-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Violin plots — HR Std -->
+        <div class="visualization-section" id="section-6">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-violin">
+                    <svg id="violin-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Mean HR comparison — nearly identical -->
+        <div class="visualization-section" id="section-7">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-meanhr">
+                    <svg id="meanhr-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Demographics heatmap -->
+        <div class="visualization-section" id="section-8">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-demographics">
+                    <svg id="demographics-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Effect size summary -->
+        <div class="visualization-section" id="section-9">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-effectsize">
+                    <svg id="effectsize-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: Transition -->
+        <div class="visualization-section" id="section-10">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-transition">
+                    <svg id="transition-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="regression.js"></script>
+</body>
+
+</html>

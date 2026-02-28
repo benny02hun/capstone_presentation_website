@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preprocessing Data — Depression: Reinvestigated</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="preprocessing.css">
+</head>
+
+<body>
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="prep-nav">
+        <a href="../index.html#sections-nav" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M13 16L7 10L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Home
+        </a>
+        <span class="nav-title">Depression: Reinvestigated</span>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="prep-container">
+        <div class="prep-left">
+            <h1 class="prep-section-title">Preprocessing<br>Data</h1>
+            <span class="prep-badge technical-badge">Technical</span>
+            <p class="prep-description">How the raw data was collected, cleaned, and shaped into analysis-ready features.</p>
+        </div>
+        <div class="prep-right">
+            <a href="acquiring/index.html" class="subsection-tile">
+                <div class="subsection-tile-number">01</div>
+                <div class="subsection-tile-info">
+                    <h3 class="subsection-tile-name">Acquiring the Dataset</h3>
+                    <p class="subsection-tile-desc">Where the data comes from and what it contains</p>
+                </div>
+                <div class="subsection-tile-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+            <a href="filtering/index.html" class="subsection-tile">
+                <div class="subsection-tile-number">02</div>
+                <div class="subsection-tile-info">
+                    <h3 class="subsection-tile-name">Preliminary Subject Filtering</h3>
+                    <p class="subsection-tile-desc">Defining depression, exclusion criteria, and data quality thresholds</p>
+                </div>
+                <div class="subsection-tile-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+            <a href="advanced/index.html" class="subsection-tile">
+                <div class="subsection-tile-number">03</div>
+                <div class="subsection-tile-info">
+                    <h3 class="subsection-tile-name">Advanced Preprocessing</h3>
+                    <p class="subsection-tile-desc">Imputation, propensity score matching, and the final cohort</p>
+                </div>
+                <div class="subsection-tile-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+            <a href="features/index.html" class="subsection-tile">
+                <div class="subsection-tile-number">04</div>
+                <div class="subsection-tile-info">
+                    <h3 class="subsection-tile-name">Extracting the Features</h3>
+                    <p class="subsection-tile-desc">15 aggregated features, 9 daily time series, and the final analytic sample</p>
+                </div>
+                <div class="subsection-tile-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Reuse site particle background -->
+    <script src="../js/particles.js"></script>
+    <script>
+        // Fade-in animation for tiles
+        document.addEventListener('DOMContentLoaded', () => {
+            const tiles = document.querySelectorAll('.subsection-tile');
+            tiles.forEach((tile, i) => {
+                setTimeout(() => tile.classList.add('visible'), 300 + i * 150);
+            });
+        });
+    </script>
+</body>
+
+</html>

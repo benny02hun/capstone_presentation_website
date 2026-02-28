@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A one-year investigation into the hidden patterns of depression — told through wearable data, and a little bit of honesty.">
+
+    <title>Depression: Reinvestigated</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- ===================== FIXED PARTICLE BACKGROUND ===================== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav class="main-nav" id="main-nav">
+        <ul>
+            <li class="active" data-section="home"><a href="#home">Home</a></li>
+            <li data-section="introduction"><a href="#introduction">Introduction</a></li>
+            <li><a href="/paper_draft.pdf" target="_blank">Paper</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===================== SECTION: HOME ===================== -->
+    <section id="home" class="section">
+        <div class="section-content home-content">
+            <h1 class="main-title">Depression: Reinvestigated</h1>
+            <p class="subtitle">My journey to find the hidden patterns of depression<br>— with wearable data, and a bit of honesty.</p>
+            <button class="btn-start" id="btn-home-start">Start</button>
+        </div>
+        <div class="scroll-indicator" id="scroll-indicator-home">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                <path d="M15 5 L15 22 M8 16 L15 23 L22 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: INTRODUCTION ===================== -->
+    <section id="introduction" class="section section-with-particles">
+        <div class="particles-overlay"></div>
+        <div class="section-content intro-content">
+            <h2 class="intro-heading">Before we begin, I want to know what you think about depression</h2>
+            <p class="intro-subtext">This will take less than a minute!</p>
+            <button class="btn-start" id="btn-intro-start">Start</button>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: SURVEY Q1 ===================== -->
+    <section id="survey-q1" class="section survey-section section-with-particles">
+        <div class="particles-overlay particles-overlay-survey"></div>
+        <div class="survey-container">
+            <div class="survey-panel survey-left">
+                <div class="survey-card">
+                    <h3 class="survey-question">What do you think is the main reason people develop depression?</h3>
+                    <div class="options-list" id="q1-options">
+                        <label class="option-item" data-value="biological">
+                            <input type="radio" name="q1" value="biological">
+                            <span class="option-radio"></span>
+                            <span class="option-text">🧬 It's biological — something in their DNA or brain chemistry.</span>
+                        </label>
+                        <label class="option-item" data-value="life-event">
+                            <input type="radio" name="q1" value="life-event">
+                            <span class="option-radio"></span>
+                            <span class="option-text">💔 It's triggered by a major life event — loss, trauma, war.</span>
+                        </label>
+                        <label class="option-item" data-value="cumulative">
+                            <input type="radio" name="q1" value="cumulative">
+                            <span class="option-radio"></span>
+                            <span class="option-text">😮‍💨 It's cumulative — too much stress, too little rest, over too long.</span>
+                        </label>
+                        <label class="option-item" data-value="no-idea">
+                            <input type="radio" name="q1" value="no-idea">
+                            <span class="option-radio"></span>
+                            <span class="option-text">🤷 Honestly, I have no idea.</span>
+                        </label>
+                    </div>
+                    <button class="btn-submit" id="submit-q1" disabled>Submit</button>
+                    <div class="result-message" id="q1-message"></div>
+                </div>
+            </div>
+            <div class="survey-panel survey-right hidden-until-submit" id="q1-chart-panel">
+                <div class="chart-card">
+                    <h4 class="chart-title">What others think</h4>
+                    <div id="q1-chart"></div>
+                    <p class="chart-note">Real-time responses from all visitors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: SURVEY Q2 ===================== -->
+    <section id="survey-q2" class="section survey-section section-with-particles">
+        <div class="particles-overlay particles-overlay-survey"></div>
+        <div class="survey-container">
+            <div class="survey-panel survey-left">
+                <div class="survey-card">
+                    <h3 class="survey-question">Which combination feels most like depression to you?</h3>
+                    <div class="pairs-list" id="q2-options">
+                        <div class="pair-group">
+                            <h4 class="pair-label">💤 Sleep</h4>
+                            <div class="pair-options">
+                                <label class="pair-item">
+                                    <input type="radio" name="sleep" value="increased">
+                                    <span class="option-radio"></span>
+                                    <span>Increased Sleep</span>
+                                </label>
+                                <label class="pair-item">
+                                    <input type="radio" name="sleep" value="reduced">
+                                    <span class="option-radio"></span>
+                                    <span>Reduced Sleep</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="pair-group">
+                            <h4 class="pair-label">🏃 Activity Level</h4>
+                            <div class="pair-options">
+                                <label class="pair-item">
+                                    <input type="radio" name="activity" value="increased">
+                                    <span class="option-radio"></span>
+                                    <span>Increased Activity Level</span>
+                                </label>
+                                <label class="pair-item">
+                                    <input type="radio" name="activity" value="decreased">
+                                    <span class="option-radio"></span>
+                                    <span>Decreased Activity Level</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="pair-group">
+                            <h4 class="pair-label">❤️ Heart Rate</h4>
+                            <div class="pair-options">
+                                <label class="pair-item">
+                                    <input type="radio" name="heartrate" value="increased">
+                                    <span class="option-radio"></span>
+                                    <span>Increased Heart Rate</span>
+                                </label>
+                                <label class="pair-item">
+                                    <input type="radio" name="heartrate" value="decreased">
+                                    <span class="option-radio"></span>
+                                    <span>Decreased Heart Rate</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-submit" id="submit-q2" disabled>Submit</button>
+                </div>
+            </div>
+            <div class="survey-panel survey-right hidden-until-submit" id="q2-chart-panel">
+                <div class="chart-card">
+                    <h4 class="chart-title">What others think</h4>
+                    <div id="q2-chart"></div>
+                    <p class="chart-note">See how your intuition compares</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: MENTAL MODEL ===================== -->
+    <section id="mental-model" class="section section-with-particles">
+        <div class="particles-overlay"></div>
+        <div class="section-content model-content">
+            <h2 class="model-heading" id="model-heading">Here's your mental model of depression</h2>
+            <p class="model-description" id="model-description">Complete the survey above to see your mental model.</p>
+            <div class="model-card" id="model-card" style="display:none;">
+                <p class="model-text" id="mental-model-text"></p>
+            </div>
+            <button class="btn-enter-thoughts" id="btn-enter-thoughts" style="display:none;">Enter Author's Thoughts</button>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: BENNY'S THOUGHTS ===================== -->
+    <section id="bennys-thoughts" class="section">
+        <canvas id="benny-stars-canvas"></canvas>
+        <div class="thoughts-vignette"></div>
+        <div class="section-content thoughts-content">
+            <p class="thoughts-label">You've just entered Benny's inner thought — 1 year ago</p>
+
+            <div class="cosmic-typing-area">
+                <p class="typed-line cosmic-line" id="typed-line-1" data-text="&quot;Depression looks like sobbing at night for no reason, staying in bed most of the day, and a kind of cognitive fog that made everything feel muted.&quot;"></p>
+                <p class="typed-line cosmic-line typed-pause" id="typed-line-2" data-text=".. the exact symptoms I've been experiencing."></p>
+                <p class="typed-line cosmic-line typed-pause" id="typed-line-3" data-text="I want to find objective markers. Things that I can, in theory, measure — so that I can make psychiatry more objective, and more.. correct."></p>
+            </div>
+
+            <button class="btn-back-explanation" id="btn-back-explanation">Back to Explanation →</button>
+        </div>
+        <div class="scroll-indicator" id="scroll-indicator-benny">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                <path d="M15 5 L15 22 M8 16 L15 23 L22 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: EXPLANATION INTRO ===================== -->
+    <section id="explanation-intro" class="section explanation-section">
+        <div class="explanation-container">
+            <div class="explanation-block fade-in-scroll">
+                <p class="explanation-text">So I started this project with a simple question: <em>what if wearable devices — like Fitbits — could detect those markers?</em> What if we could find objective biomarkers of depression that took some of the subjectivity out of diagnosis? (The subjectivity of psychiatric diagnosis has been a fundamental tension in the field since its inception — and sadly, it still is.)</p>
+            </div>
+            <div class="explanation-block fade-in-scroll">
+                <h2 class="explanation-heading">To do so…</h2>
+            </div>
+            <div class="explanation-block fade-in-scroll">
+                <p class="explanation-text">I analyzed data from <strong>588 people with depression</strong> and <strong>1,760 matched controls</strong>, tracking their steps, sleep, and heart rate over four months.</p>
+            </div>
+            <div class="explanation-block fade-in-scroll">
+                <h2 class="explanation-heading">…And</h2>
+            </div>
+            <div class="explanation-block fade-in-scroll">
+                <p class="explanation-text"><strong>What I found completely changed how I think about depression!</strong></p>
+            </div>
+            <div class="explanation-block fade-in-scroll">
+                <h2 class="explanation-heading">…And</h2>
+            </div>
+            <div class="explanation-block fade-in-scroll">
+                <p class="explanation-text"><em>I hope this changes how you think about depression too — or at least makes you a little more aware of yourself. Because the one thing this data keeps reminding me is that depression can look completely different from person to person. So be gentle with yourself, and pay attention. You know yourself better than any device does.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: CONTENT MAP ===================== -->
+    <section id="content-map" class="section explanation-section">
+        <div class="content-map-wide-container">
+            <div class="content-map-card fade-in-scroll">
+                <h2 class="content-map-title">Content Map</h2>
+                <p class="content-map-subtitle">This content map will guide you on the level of depth you wish to go.</p>
+
+                <div class="depth-levels">
+                    <div class="depth-item depth-necessary">
+                        <div class="depth-badge necessary-badge">Necessary</div>
+                        <p class="depth-desc">Absolutely necessary to achieve the purpose of this website.</p>
+                    </div>
+                    <div class="depth-item depth-recommended">
+                        <div class="depth-badge recommended-badge">Recommended</div>
+                        <p class="depth-desc">Highly recommended to take a look, but contains a bit of graphs and numbers.</p>
+                    </div>
+                    <div class="depth-item depth-technical">
+                        <div class="depth-badge technical-badge">Technical</div>
+                        <p class="depth-desc">Completely optional — contains detailed implementation steps, precise data values, and technical jargon. Feel free to skip these unless you're a tech-nerd <span class="tech-wink">(with a positive connotation)</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: SECTIONS NAV ===================== -->
+    <section id="sections-nav" class="section sections-nav-section section-with-particles">
+        <div class="particles-overlay particles-overlay-dark"></div>
+        <div class="sections-nav-container">
+            <div class="sections-nav-left">
+                <h2 class="sections-nav-title">Sections</h2>
+            </div>
+            <div class="sections-nav-right">
+                <a href="preprocessing/index.html" class="section-tile">
+                    <div class="section-tile-circle technical-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Preprocessing Data</h3>
+                        <span class="section-tile-badge technical-badge">Technical</span>
+                    </div>
+                </a>
+                <a href="regression/index.html" class="section-tile">
+                    <div class="section-tile-circle recommended-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Between Group Comparison</h3>
+                        <span class="section-tile-tag">Regression</span>
+                        <span class="section-tile-badge recommended-badge">Recommended</span>
+                    </div>
+                </a>
+                <a href="pca/index.html" class="section-tile">
+                    <div class="section-tile-circle necessary-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Unmasking Different Types of Depression</h3>
+                        <span class="section-tile-tag">PCA</span>
+                        <span class="section-tile-badge necessary-badge">Necessary</span>
+                    </div>
+                </a>
+                <a href="hmm/index.html" class="section-tile">
+                    <div class="section-tile-circle recommended-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Individual's States of Depression</h3>
+                        <span class="section-tile-tag">HMM</span>
+                        <span class="section-tile-badge recommended-badge">Recommended</span>
+                    </div>
+                </a>
+                <a href="lstm/index.html" class="section-tile">
+                    <div class="section-tile-circle recommended-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Do Physical Routines "Wander"?</h3>
+                        <span class="section-tile-tag">LSTM-Autoencoder</span>
+                        <span class="section-tile-badge recommended-badge">Recommended</span>
+                    </div>
+                </a>
+                <a href="summary/index.html" class="section-tile">
+                    <div class="section-tile-circle necessary-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Summary</h3>
+                        <span class="section-tile-badge necessary-badge">Necessary</span>
+                    </div>
+                </a>
+                <a href="thoughts/index.html" class="section-tile">
+                    <div class="section-tile-circle recommended-circle"></div>
+                    <div class="section-tile-info">
+                        <h3 class="section-tile-name">Thoughts</h3>
+                        <span class="section-tile-badge recommended-badge">Recommended</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION: REFERENCES ===================== -->
+    <section id="references" class="section references-section">
+        <div class="references-container">
+            <h2 class="references-title">References</h2>
+            <ol class="references-list">
+                <li>[n.&thinsp;d.]. All of Us Research Program Expands Data Collection Efforts with Fitbit | National Institutes of Health (NIH) — All of Us. <a href="https://allofus.nih.gov/news-events/announcements/all-us-research-program-expands-data-collection-efforts-fitbit" target="_blank">https://allofus.nih.gov/news-events/announcements/all-us-research-program-expands-data-collection-efforts-fitbit</a></li>
+                <li>Dai, R., Kannampallil, T., Kim, S., Thornton, V., Bierut, L. J., &amp; Lu, C. (2023). Detecting Mental Disorders with Wearables: A Large Cohort Study. <a href="https://doi.org/10.1145/3576842.3582389" target="_blank">https://doi.org/10.1145/3576842.3582389</a></li>
+                <li>Saito, T., Suzuki, H., &amp; Kishi, A. (2022). Predictive Modeling of Mental Illness Onset Using Wearable Devices and Medical Examination Data: Machine Learning Approach. <em>Frontiers in Digital Health</em>, 4. <a href="https://doi.org/10.3389/fdgth.2022.861808" target="_blank">https://doi.org/10.3389/fdgth.2022.861808</a></li>
+            </ol>
+            <blockquote class="references-acknowledgment">
+                "We gratefully acknowledge All of Us participants for their contributions, without whom this research would not have been possible. We also thank the National Institutes of Health's All of Us Research Program for making available the participant data examined in this study."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="js/particles.js"></script>
+    <script src="js/stars.js"></script>
+    <script src="js/survey.js"></script>
+    <script src="js/typing.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

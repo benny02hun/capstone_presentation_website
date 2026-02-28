@@ -1,0 +1,130 @@
+/* ===================================================================
+   Unmasking Different Types of Depression — PCA — Page-specific styles
+   =================================================================== */
+
+/* Muted lavender-slate background for this chapter */
+:root {
+    --ch-bg:           #D0CCE0;
+    --ch-bg-accent:    #C4BFDA;
+    --ch-heading:      #2D1B4E;
+    --ch-text:         #2C2940;
+    --ch-text-light:   #5A5472;
+    --ch-link:         #5B3A8C;
+    --ch-link-hover:   #42266E;
+    --ch-highlight:    #DDD8EE;
+    --viz-bg:          #FFFFFF;
+    --viz-bg-subtle:   #F6F4FB;
+    --progress-color:  #7E57C2;
+}
+
+/* Maximize viz container — remove global 580px cap */
+.visualization-wrapper {
+    width: 98%;
+}
+.viz-content {
+    max-width: none;
+    width: 100%;
+}
+.viz-content svg {
+    width: 100%;
+    height: 70vh;
+    display: block;
+}
+
+/* Override chapter.css for 10 viz sections */
+#section-1,
+#section-2,
+#section-3,
+#section-4,
+#section-5,
+#section-6,
+#section-7,
+#section-8,
+#section-9,
+#section-10 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tooltip styling */
+.pca-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(45, 27, 78, 0.95);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    max-width: 280px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.pca-tooltip.visible {
+    opacity: 1;
+}
+
+.pca-tooltip .tt-feat {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: #B39DDB;
+}
+
+/* Blockquote styling */
+.unit blockquote {
+    margin: 1.4rem 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--ch-highlight, #DDD8EE);
+    border-left: 4px solid var(--ch-link, #5B3A8C);
+    border-radius: 0 10px 10px 0;
+    font-size: 1.35rem;
+    color: var(--ch-heading, #2D1B4E);
+    line-height: 1.7;
+}
+
+.unit blockquote em {
+    color: var(--ch-link, #5B3A8C);
+}
+
+/* Responsive override */
+@media screen and (max-width: 1024px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4,
+    #section-5,
+    #section-6,
+    #section-7,
+    #section-8,
+    #section-9,
+    #section-10 {
+        width: 55%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4,
+    #section-5,
+    #section-6,
+    #section-7,
+    #section-8,
+    #section-9,
+    #section-10 {
+        display: none;
+    }
+}

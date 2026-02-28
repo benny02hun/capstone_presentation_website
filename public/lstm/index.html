@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Physical Routines "Wander"? — LSTM Autoencoder</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../preprocessing/chapter.css">
+    <!-- Page-specific overrides -->
+    <link rel="stylesheet" href="lstm.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html#sections-nav" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Do Physical Routines "Wander"?</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Chapter 5</h4>
+                    <h1>Do Physical Routines "Wander"?</h1>
+                    <p>The HMM classified each day into hidden states, but treated all "Agitated" days the same. What if two people share a label but have completely different physiological <em>texture</em>? This section asks whether internal rhythms are stable or quietly drifting.</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: The Question the HMM Left Out -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>The Question the HMM Left Out</h3>
+                    <p>The HMM gave us day-by-day state labels, burden scores, and stickiness. But it works in <strong>discrete categories</strong>. You're either State 1 or State 2, and that's it.</p>
+                    <p>What it can't capture is the <em>texture</em> within those states. Is someone's physiology rock-steady week to week? Quietly drifting? Swinging erratically while their state label stays the same?</p>
+                    <p>Could someone look "resilient" on a state-by-state basis while their internal rhythms are quietly fraying?</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Same Label, Different Texture -->
+            <div id="section2">
+                <div class="unit">
+                    <h3>Same Label, Different Texture</h3>
+                    <p>Two people might both be classified as "Agitated" by the HMM on most days. But one has a very consistent pattern — same elevated heart rate, same low step count, week after week. The other is all over the place.</p>
+                    <p>Same state label. Completely different underlying physiological texture. The HMM can't distinguish them.</p>
+                </div>
+            </div>
+
+            <!-- Section 3: LSTM Variational Autoencoder -->
+            <div id="section3">
+                <div class="unit">
+                    <h3>LSTM Variational Autoencoder</h3>
+                    <p>To capture physiological <em>texture</em> rather than labels, we need a model that represents weekly patterns as a <strong>continuous landscape</strong> rather than discrete categories. That model is the LSTM Variational Autoencoder, or LSTM-VAE.</p>
+                    <p>An <strong>autoencoder</strong> is a neural network that learns to compress data into a small summary and then reconstruct the original from that summary. If the reconstruction is good, it means the compressed version preserved the most essential information. Think of it like summarizing a paragraph into a single sentence: if someone can understand the paragraph from just the sentence, you captured what mattered.</p>
+                    <p>The <strong>LSTM</strong> (Long Short-Term Memory) component is what makes this autoencoder aware of <em>time</em>. A standard autoencoder treats each input as independent, but physiological data has a natural ordering. Day 3 depends on what happened on day 2. The LSTM layer processes the 7-day window as a sequence, retaining memory of earlier days when encoding later ones.</p>
+                    <p>The <strong>Variational</strong> part adds something important. Instead of mapping each week to a single fixed point in the latent space, the variational framework maps it to a <em>region</em>, a small probability distribution. This forces the model to learn a smooth, organized latent space and captures the inherent uncertainty in biological data.</p>
+                    <p>Together, these three components let the model take a week of raw physiological measurements and place it on a continuous 2D map, where similar weeks end up near each other and different weeks end up far apart.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: How the Model Works -->
+            <div id="section4">
+                <div class="unit">
+                    <h3>How Autoencoders Work</h3>
+                    <p>The model takes each person's 7-day physiological sequence and compresses it through LSTM layers down to a <strong>2D latent point</strong>. Across all participants, this produces a tensor of shape <strong>(89,044, 7, 9)</strong>: 89,044 weekly windows, each containing 7 days of 9 features.</p>
+                    <p>Then it tries to reconstruct the original from that tiny 2D summary. The model only gets good at this by learning to encode the most essential behavioral information into the bottleneck.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: 7-Day Sliding Window -->
+            <div id="section5">
+                <div class="unit">
+                    <h3>The 7-Day Window</h3>
+                    <p>Rather than one 120-day sequence per person, we used a <strong>sliding 7-day window</strong>, carving each timeline into overlapping weekly chunks.</p>
+                    <p>Why a week? Because human behavior has natural weekly rhythms. Weekdays and weekends look different. A 7-day window captures one full cycle.</p>
+                    <p>This transformed 937 individuals × 120 days into <strong>89,044 weekly windows</strong> — each a snapshot of physiological behavior during a particular week.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: The Landscape -->
+            <div id="section6">
+                <div class="unit">
+                    <h3>The Landscape</h3>
+                    <p>The 2D landscape the model learned is not a collection of discrete clusters. It's more like a <strong>galaxy</strong>: a dense, bright core with several arms extending outward.</p>
+                    <p>The core represents homeostatic weeks with regular rhythms and nothing unusual. The peripheral arms represent atypical weeks with cardiovascular load paired with withdrawal, erratic sleep, or unusual activity spikes.</p>
+                    <p>Physiological profiles exist along a <strong>continuous spectrum</strong> of stability. There's no sharp line between "healthy week" and "unhealthy week."</p>
+                </div>
+            </div>
+
+            <!-- Section 7: Measuring the Wander -->
+            <div id="section7">
+                <div class="unit">
+                    <h3>Anchors vs. Wanderers</h3>
+                    <p>For each person, we tracked where their weekly windows landed across the 4-month observation. Someone with stable routines clusters tightly, forming what we call an <strong>"Anchor"</strong>. Someone erratic traces a wide, scattered path, a <strong>"Wanderer"</strong>.</p>
+                    <p>We quantified this as the <strong>Latent Variance Sum</strong>. The most stable individuals scored below <strong>0.24</strong>. The most unstable hit <strong>8.66</strong>, more than 35 times larger. Their physiological system had lost the ability to maintain consistent patterns.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: Does the VAE Agree with the HMM? -->
+            <div id="section8">
+                <div class="unit">
+                    <h3>VAE vs. HMM: Two Different Things</h3>
+                    <p>Only <strong>40%</strong> of individuals labeled "Unstable" by the VAE were also "Chronic" by the HMM. Cohen's Kappa was just 0.035, indicating poor agreement.</p>
+                    <p>This isn't a flaw. <strong>Chronicity and volatility are different dimensions.</strong></p>
+                    <p>Someone can be consistently Agitated with a high burden but a <em>stable</em> pattern. Another can oscillate unpredictably with only moderate burden but real physiological chaos underneath. Neither model alone catches both perspectives.</p>
+                </div>
+            </div>
+
+            <!-- Section 9: The Age Connection -->
+            <div id="section9">
+                <div class="unit">
+                    <h3>The Age Connection</h3>
+                    <p>Age was a highly significant predictor of wandering (β = −0.09, p = 0.001). Older individuals showed substantially lower latent variance, meaning tighter and more consolidated routines.</p>
+                    <p>Those "boring" routines may be genuinely protective. They give the physiological system a stable attractor to return to, even during psychological distress.</p>
+                    <p>Interestingly, <strong>sex did not predict instability</strong> (p = 0.31). Females spend more time in dysregulated states (the HMM finding), but the <em>unpredictability</em> itself is equally distributed. Depression destabilizes everyone's rhythms with equal force.</p>
+                </div>
+            </div>
+
+            <!-- Section 10: The Honest Takeaway -->
+            <div id="section10">
+                <div class="unit">
+                    <h3>Takeaway</h3>
+                    <p>Two people can both be depressed. Both might spend most of their time in an "Agitated" state by the HMM's reckoning.</p>
+                    <p>But one has found a dark stability, a consistent if unhealthy rhythm. The other is wandering, erratic, physiologically unmoored.</p>
+                    <p>The HMM would call both equally chronic. The VAE reveals they are not the same.</p>
+                    <p>Chronicity and volatility are genuinely different dimensions of depression, and capturing both gives us a richer, more actionable picture of each individual's experience.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <a href="../summary/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Next</h4>
+                <p>Summary →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">🧠</div>
+                <span class="nav-unit-title">Model</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">🌌</div>
+                <span class="nav-unit-title">Landscape</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-three">
+                <div class="nav-tile-icon">📐</div>
+                <span class="nav-unit-title">Findings</span>
+            </div>
+        </div>
+
+        <!-- Section 1: HMM Burden → What's Inside? -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="question-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Same Label Different Texture -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="texture-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: HMM vs VAE Comparison -->
+        <div class="visualization-section" id="section-3">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="comparison-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Autoencoder Diagram -->
+        <div class="visualization-section" id="section-4">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="autoencoder-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: 7-Day Sliding Window -->
+        <div class="visualization-section" id="section-5">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="window-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Latent Space Galaxy -->
+        <div class="visualization-section" id="section-6">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="landscape-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Anchor vs Wanderer -->
+        <div class="visualization-section" id="section-7">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="wander-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Confusion Matrix -->
+        <div class="visualization-section" id="section-8">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="agreement-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Age Scatter -->
+        <div class="visualization-section" id="section-9">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="age-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: Transition -->
+        <div class="visualization-section" id="section-10">
+            <div class="visualization-wrapper">
+                <div class="viz-content">
+                    <svg id="transition-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="lstm.js"></script>
+</body>
+
+</html>

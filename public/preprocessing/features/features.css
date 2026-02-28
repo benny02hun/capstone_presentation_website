@@ -1,0 +1,89 @@
+/* ===================================================================
+   Extracting the Features — Page-specific styles
+   =================================================================== */
+
+/* Override chapter.css for 6 viz sections */
+#section-1,
+#section-2,
+#section-3,
+#section-4,
+#section-5,
+#section-6 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Feature circle tooltip */
+.feature-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(27, 67, 50, 0.95);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    max-width: 260px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.feature-tooltip.visible {
+    opacity: 1;
+}
+
+.feature-tooltip .tt-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 0.3rem;
+    color: #A5D6A7;
+}
+
+/* Blockquote styling */
+.unit blockquote {
+    margin: 1.4rem 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--ch-highlight, #D4EDDA);
+    border-left: 4px solid var(--ch-link, #2D7A4F);
+    border-radius: 0 10px 10px 0;
+    font-size: 1.35rem;
+    color: var(--ch-heading, #1B4332);
+    line-height: 1.7;
+}
+
+.unit blockquote em {
+    color: var(--ch-link, #2D7A4F);
+}
+
+/* Responsive override */
+@media screen and (max-width: 1024px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4,
+    #section-5,
+    #section-6 {
+        width: 55%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #section-1,
+    #section-2,
+    #section-3,
+    #section-4,
+    #section-5,
+    #section-6 {
+        display: none;
+    }
+}

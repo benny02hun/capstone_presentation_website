@@ -1,0 +1,78 @@
+/* ===================================================================
+   Do Physical Routines "Wander"? — LSTM-VAE — Page-specific styles
+   =================================================================== */
+
+/* Warm amber-sand palette */
+:root {
+    --ch-bg:           #F3EDE4;
+    --ch-bg-accent:    #EAE2D6;
+    --ch-heading:      #3D2E1E;
+    --ch-text:         #44382C;
+    --ch-text-light:   #7A6E60;
+    --ch-link:         #8C5E2D;
+    --ch-link-hover:   #6E4520;
+    --ch-highlight:    #EED9B8;
+    --viz-bg:          #FFFFFF;
+    --viz-bg-subtle:   #FAF7F2;
+    --progress-color:  #B8863A;
+}
+
+/* Maximize viz container */
+.visualization-wrapper {
+    width: 98%;
+}
+.viz-content {
+    max-width: none;
+    width: 100%;
+}
+.viz-content svg {
+    width: 100%;
+    height: 70vh;
+    display: block;
+}
+
+/* Override chapter.css for 10 viz sections */
+#section-1,
+#section-2,
+#section-3,
+#section-4,
+#section-5,
+#section-6,
+#section-7,
+#section-8,
+#section-9,
+#section-10 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Chapter background override */
+.chapter-header {
+    background: rgba(243, 237, 228, 0.92);
+}
+
+/* Tooltip */
+.lstm-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(61, 46, 30, 0.95);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    max-width: 280px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.lstm-tooltip.visible { opacity: 1; }

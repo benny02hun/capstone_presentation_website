@@ -1,0 +1,564 @@
+/* ===================================================================
+   Summary — Bright, warm single-column essay page
+   =================================================================== */
+
+/* ---------- Custom Properties ---------- */
+:root {
+    --sum-bg:         #FAFAF8;
+    --sum-bg-card:    #FFFFFF;
+    --sum-bg-panel:   #F5F3EF;
+    --sum-text:       #3D3D3D;
+    --sum-text-light: #7A7A7A;
+    --sum-heading:    #1A1A1A;
+    --sum-accent:     #6C63FF;
+    --sum-accent-lt:  rgba(108, 99, 255, 0.12);
+    --sum-border:     rgba(0, 0, 0, 0.08);
+    --sum-link:       #6C63FF;
+
+    --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--sum-bg);
+    color: var(--sum-text);
+    overflow-x: hidden;
+    line-height: 1.85;
+    font-size: 18px;
+}
+
+a { color: var(--sum-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Header ---------- */
+.sum-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2.5rem;
+    background: rgba(250, 250, 248, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sum-border);
+}
+
+.sum-header-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sum-text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.sum-header-back:hover {
+    color: var(--sum-heading);
+    text-decoration: none;
+}
+
+/* ---------- Hero ---------- */
+.sum-hero {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 10rem 2rem 5rem;
+    text-align: center;
+}
+
+.sum-label {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: var(--sum-accent);
+    margin-bottom: 1.8rem;
+}
+
+.sum-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    color: var(--sum-heading);
+    line-height: 1.25;
+    margin-bottom: 1.4rem;
+}
+
+.sum-hero-sub {
+    font-size: 1.15rem;
+    color: var(--sum-text-light);
+    max-width: 660px;
+    margin: 0 auto;
+    line-height: 1.75;
+}
+
+/* ---------- Main ---------- */
+.sum-main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+}
+
+/* ---------- Section ---------- */
+.sum-section {
+    padding: 3.5rem 0;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.sum-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sum-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--sum-accent);
+    margin-bottom: 0.7rem;
+}
+
+.sum-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--sum-heading);
+    line-height: 1.3;
+    margin-bottom: 1.4rem;
+}
+
+.sum-section p {
+    margin-bottom: 1.1rem;
+    line-height: 1.85;
+}
+
+.sum-section p:last-child {
+    margin-bottom: 0;
+}
+
+.sum-section em {
+    color: var(--sum-accent);
+    font-style: italic;
+}
+
+.sum-section strong {
+    color: var(--sum-heading);
+    font-weight: 600;
+}
+
+/* ---------- Divider ---------- */
+.sum-divider {
+    border: none;
+    height: 1px;
+    background: var(--sum-border);
+    margin: 0;
+}
+
+/* ---------- Stat Cards ---------- */
+.sum-stat-row {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+    flex-wrap: wrap;
+}
+
+.sum-stat-card {
+    flex: 1;
+    min-width: 160px;
+    background: var(--sum-bg-card);
+    border: 1px solid var(--sum-border);
+    border-radius: 16px;
+    padding: 2rem 1.4rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.sum-stat-number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--sum-heading);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+}
+
+.sum-stat-label {
+    font-size: 0.88rem;
+    color: var(--sum-text-light);
+    letter-spacing: 0.03em;
+}
+
+/* ---------- Tier List (Approach) ---------- */
+.sum-tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.sum-tier {
+    display: flex;
+    gap: 1.3rem;
+    align-items: flex-start;
+}
+
+.sum-tier-num {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--sum-accent-lt);
+    color: var(--sum-accent);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-top: 0.15rem;
+}
+
+.sum-tier-body h4 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sum-heading);
+    margin-bottom: 0.4rem;
+}
+
+.sum-tier-body p {
+    font-size: 1rem;
+    color: var(--sum-text);
+    line-height: 1.8;
+}
+
+/* ---------- Finding Cards Grid ---------- */
+.sum-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.3rem;
+    margin-top: 2rem;
+}
+
+.sum-finding-card {
+    background: var(--sum-bg-card);
+    border: 1px solid var(--sum-border);
+    border-top: 4px solid var(--card-accent, var(--sum-accent));
+    border-radius: 14px;
+    padding: 1.6rem 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.sum-finding-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--sum-heading);
+    margin-bottom: 0.6rem;
+}
+
+.sum-finding-card p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--sum-text);
+}
+
+/* ---------- Phenotype Cards ---------- */
+.sum-phenotype-row {
+    display: flex;
+    gap: 1.4rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.sum-phenotype-card {
+    flex: 1;
+    min-width: 280px;
+    background: var(--sum-bg-card);
+    border: 1px solid var(--sum-border);
+    border-radius: 16px;
+    padding: 2rem 1.6rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.sum-phenotype-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--sum-heading);
+    margin-bottom: 0.3rem;
+}
+
+.sum-phenotype-meta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--sum-text-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+}
+
+.sum-phenotype-card p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: 0.8rem;
+}
+
+.sum-phenotype-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sum-phenotype-card li {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    padding: 0.3rem 0;
+    color: var(--sum-text);
+    border-bottom: 1px solid var(--sum-border);
+}
+
+.sum-phenotype-card li:last-child {
+    border-bottom: none;
+}
+
+.sum-phenotype-resilient {
+    border-left: 4px solid #4CAF50;
+}
+
+.sum-phenotype-dysreg {
+    border-left: 4px solid #FF6B6B;
+}
+
+/* ---------- Pull Quote ---------- */
+.sum-pull-quote {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--sum-heading);
+    text-align: center;
+    margin: 3rem auto;
+    padding: 2rem 1.5rem;
+    max-width: 660px;
+    line-height: 1.55;
+    border: none;
+    position: relative;
+}
+
+.sum-pull-quote::before,
+.sum-pull-quote::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--sum-accent);
+    margin: 0 auto;
+}
+
+.sum-pull-quote::before { margin-bottom: 1.5rem; }
+.sum-pull-quote::after  { margin-top: 1.5rem; }
+
+/* ---------- Wanderer Animation ---------- */
+.sum-wanderer-viz {
+    margin-top: 2.5rem;
+    background: var(--sum-bg-card);
+    border: 1px solid var(--sum-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    height: 320px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+#wanderer-svg {
+    width: 100%;
+    height: 260px;
+    display: block;
+}
+
+.sum-wanderer-legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding-top: 0.5rem;
+}
+
+.sum-wl-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--sum-text-light);
+}
+
+.sum-wl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.sum-wl-anchor  { background: #4CAF50; }
+.sum-wl-wanderer { background: #FF6B6B; }
+
+/* ---------- Caveat List ---------- */
+.sum-caveat-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.2rem;
+}
+
+.sum-caveat-list li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.sum-caveat-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--sum-accent);
+}
+
+/* ---------- Footer ---------- */
+.sum-footer {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+}
+
+.sum-footer-next {
+    display: block;
+    background: var(--sum-accent);
+    color: white;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    text-decoration: none;
+    margin-bottom: 3rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.sum-footer-next:hover {
+    background: #5A52E0;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.sum-footer-next-label {
+    display: block;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 0.3rem;
+}
+
+.sum-footer-next-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.sum-footer-ack-wrap {
+    text-align: center;
+    border-top: 1px solid var(--sum-border);
+    padding-top: 2.5rem;
+}
+
+.sum-footer-ack {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--sum-text-light);
+    border: none;
+    margin: 0 auto 1.5rem;
+    max-width: 700px;
+    padding: 0;
+}
+
+.sum-footer-meta {
+    font-size: 0.8rem;
+    color: var(--sum-text-light);
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sum-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(108, 99, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(108, 99, 255, 0.4);
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 768px) {
+    .sum-hero {
+        padding: 8rem 1.2rem 3rem;
+    }
+
+    .sum-main {
+        padding: 0 1.2rem 3rem;
+    }
+
+    .sum-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sum-phenotype-row {
+        flex-direction: column;
+    }
+
+    .sum-stat-row {
+        flex-direction: column;
+    }
+
+    .sum-pull-quote {
+        font-size: 1.3rem;
+    }
+
+    .sum-wanderer-viz {
+        height: 280px;
+    }
+
+    #wanderer-svg {
+        height: 220px;
+    }
+
+    .sum-footer-next {
+        padding: 1.5rem 1.5rem;
+    }
+}

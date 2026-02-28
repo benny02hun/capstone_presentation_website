@@ -1,0 +1,92 @@
+/* ===================================================================
+   Individual's States of Depression — HMM — Page-specific styles
+   =================================================================== */
+
+/* Warm blue-steel background for this chapter */
+:root {
+    --ch-bg:           #E8ECF3;
+    --ch-bg-accent:    #DCE1EB;
+    --ch-heading:      #1E2D3D;
+    --ch-text:         #2A3444;
+    --ch-text-light:   #5A6778;
+    --ch-link:         #2D5A8C;
+    --ch-link-hover:   #1B406E;
+    --ch-highlight:    #D4E0EE;
+    --viz-bg:          #FFFFFF;
+    --viz-bg-subtle:   #F5F7FA;
+    --progress-color:  #4A76A8;
+}
+
+/* Maximize viz container */
+.visualization-wrapper {
+    width: 98%;
+}
+.viz-content {
+    max-width: none;
+    width: 100%;
+}
+.viz-content svg {
+    width: 100%;
+    height: 70vh;
+    display: block;
+}
+
+/* Override chapter.css for 10 viz sections */
+#section-1,
+#section-2,
+#section-3,
+#section-4,
+#section-5,
+#section-6,
+#section-7,
+#section-8,
+#section-9,
+#section-10 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tooltip styling */
+.hmm-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(30, 45, 61, 0.95);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    max-width: 280px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.hmm-tooltip.visible {
+    opacity: 1;
+}
+
+.hmm-tooltip .tt-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.hmm-tooltip .tt-body {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* Chapter background override */
+.chapter-header {
+    background: rgba(232, 236, 243, 0.92);
+}

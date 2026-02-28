@@ -1,0 +1,516 @@
+/* ===================================================================
+   Chapter Layout — Seeing Theory-inspired, Light Green Pastel
+   Shared across all preprocessing chapter pages
+   =================================================================== */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+    /* Pastel green palette for explanation */
+    --ch-bg:           #F0F9F4;
+    --ch-bg-accent:    #E2F2E8;
+    --ch-text:         #2C3930;
+    --ch-text-light:   #5A6D62;
+    --ch-heading:      #1B4332;
+    --ch-link:         #2D7A4F;
+    --ch-link-hover:   #1B5E3B;
+    --ch-highlight:    #D4EDDA;
+    --ch-border:       rgba(45, 122, 79, 0.12);
+
+    /* Visualization column */
+    --viz-bg:          #FFFFFF;
+    --viz-bg-subtle:   #F8FBF9;
+
+    /* Progress bar */
+    --progress-color:  #4CAF50;
+
+    /* Shared */
+    --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--ch-bg);
+    color: var(--ch-text);
+    overflow-x: hidden;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: var(--ch-text-light);
+}
+
+/* ---------- Header + Progress Bar ---------- */
+.chapter-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(240, 249, 244, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ch-border);
+}
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(76, 175, 80, 0.12);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--progress-color);
+    transition: width 0.1s linear;
+}
+
+.header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 2.5rem;
+    max-width: 100%;
+}
+
+.header-back {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ch-text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.header-back:hover {
+    color: var(--ch-heading);
+}
+
+.header-chapter-title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--ch-heading);
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.header-chapter-title.visible {
+    opacity: 1;
+}
+
+/* ---------- Left Column (Scrollable Explanation) ---------- */
+.col-left {
+    width: 40%;
+    background: var(--ch-bg);
+    min-height: 100vh;
+}
+
+.col-left-wrapper {
+    margin: 0 auto;
+    width: 82%;
+    padding-bottom: 4rem;
+}
+
+/* Chapter Intro */
+.chapter-intro {
+    padding-top: 28vh;
+    padding-bottom: 28vh;
+}
+
+.chapter-intro h4 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--ch-link);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.chapter-intro h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+    color: var(--ch-heading);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+}
+
+.chapter-intro p {
+    font-size: 1.4rem;
+    color: var(--ch-text-light);
+    line-height: 1.75;
+    max-width: 100%;
+}
+
+.chapter-intro em {
+    color: var(--ch-link);
+    font-style: italic;
+}
+
+/* Scroll Down Arrow */
+.scroll-down {
+    display: inline-block;
+    color: var(--ch-text-light);
+    cursor: pointer;
+    opacity: 0.6;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* Each Section Unit */
+.unit {
+    padding-top: 35%;
+    padding-bottom: 10%;
+}
+
+.unit h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--ch-heading);
+    margin-bottom: 1.2rem;
+    line-height: 1.3;
+}
+
+.unit p {
+    font-size: 1.45rem;
+    color: var(--ch-text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.unit p:last-child {
+    margin-bottom: 0;
+}
+
+.unit ul,
+.unit ol {
+    font-size: 1.45rem;
+    color: var(--ch-text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    padding-left: 1.5em;
+}
+
+.unit li {
+    margin-bottom: 0.5rem;
+}
+
+.unit a {
+    color: var(--ch-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(45, 122, 79, 0.3);
+    text-underline-offset: 2px;
+    transition: text-decoration-color 0.3s ease;
+}
+
+.unit a:hover {
+    text-decoration-color: var(--ch-link);
+}
+
+.unit strong {
+    color: var(--ch-heading);
+    font-weight: 600;
+}
+
+.unit em {
+    color: var(--ch-link);
+}
+
+/* Data Stream List (inside Fitbit section) */
+.data-stream-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 1.4rem 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--ch-highlight);
+    border-radius: 12px;
+    border: 1px solid var(--ch-border);
+}
+
+.data-stream-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.stream-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.data-stream-item strong {
+    display: block;
+    font-size: 1.25rem;
+    color: var(--ch-heading);
+    margin-bottom: 0.15rem;
+}
+
+.data-stream-item p {
+    font-size: 1.15rem;
+    color: var(--ch-text-light);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Chapter Footer */
+.chapter-footer {
+    display: block;
+    background: var(--ch-link);
+    color: white;
+    text-decoration: none;
+    margin-top: 15%;
+    transition: background 0.4s ease;
+}
+
+.chapter-footer:hover {
+    background: var(--ch-link-hover);
+}
+
+.chapter-footer-wrapper {
+    margin: 0 auto;
+    padding: 3rem 0;
+    width: 82%;
+    color: white;
+}
+
+.chapter-footer-wrapper h4 {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+}
+
+.chapter-footer-wrapper p {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+}
+
+/* ---------- Right Column (Fixed Visualizations) ---------- */
+.col-right {
+    width: 60%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    min-height: 100vh;
+}
+
+/* Visualization sections — fixed, hidden by default */
+#section-1,
+#section-2 {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Nav section (tiles shown on intro) */
+.nav-section {
+    z-index: 20;
+    padding: 30vh 3rem 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.nav-unit-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(45, 122, 79, 0.08);
+    cursor: pointer;
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.nav-unit-wrapper:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.nav-tile-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ch-highlight);
+    border-radius: 12px;
+}
+
+.nav-unit-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ch-heading);
+}
+
+/* Visualization Section Content */
+.visualization-section {
+    background: var(--viz-bg);
+}
+
+.visualization-wrapper {
+    width: 98%;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.viz-content {
+    text-align: center;
+    width: 100%;
+    max-width: none;
+}
+
+.viz-content svg {
+    width: 100%;
+    height: 70vh;
+    display: block;
+}
+
+/* All of Us Image */
+.viz-image {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.viz-caption {
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.viz-caption p {
+    font-size: 0.88rem;
+    color: var(--ch-text-light);
+    line-height: 1.65;
+    font-style: italic;
+}
+
+.viz-caption em {
+    color: var(--ch-link);
+}
+
+/* Fitbit Streams SVG */
+#fitbit-streams {
+    width: 100%;
+    height: 420px;
+}
+
+/* ---------- Transitions ---------- */
+.visualization-section {
+    transition: visibility 0s;
+}
+
+/* Fade effect when sections appear */
+#section-1.active,
+#section-2.active {
+    visibility: visible;
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 1024px) {
+    .col-left {
+        width: 45%;
+    }
+
+    .col-right {
+        width: 55%;
+    }
+
+    #section-1,
+    #section-2 {
+        width: 55%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .col-left {
+        width: 100%;
+    }
+
+    .col-right {
+        display: none;
+    }
+
+    .header-wrapper {
+        padding: 0.75rem 1.2rem;
+    }
+
+    .chapter-intro {
+        padding-top: 15vh;
+        padding-bottom: 10vh;
+    }
+
+    .unit {
+        padding-top: 20%;
+    }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ch-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(45, 122, 79, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(45, 122, 79, 0.4);
+}

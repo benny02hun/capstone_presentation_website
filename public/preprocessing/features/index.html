@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extracting the Features — Depression: Reinvestigated</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../chapter.css">
+    <!-- Page-specific overrides -->
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Preprocessing Data
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Extracting the Features</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Preprocessing Data</h4>
+                    <h1>Extracting the Features</h1>
+                    <p>What we actually measured — from 15 summary statistics to 9 daily time series — and how we prepared them for modeling.</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: Aggregated Features -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>Aggregated Features</h3>
+                    <p>After all of this, what features are we actually working with?</p>
+                    <p>We extracted <strong>15 aggregated behavioral features</strong> per participant, organized into three domains.</p>
+                    <p><strong>❤️ Heart Rate</strong><br>
+                    avg_rate_mean, avg_rate_std, avg_rate_min, avg_rate_q1, avg_rate_median, avg_rate_q3, avg_rate_max</p>
+                    <p><strong>🚶 Activity</strong><br>
+                    steps_mean, steps_std, steps_max, sedentary_minutes_mean, very_active_minutes_mean</p>
+                    <p><strong>🛏️ Sleep &amp; Energy</strong><br>
+                    minute_in_bed_mean, minute_in_bed_tst_sd, calories_bmr_mean</p>
+                    <p><em>Hover over any feature to see what it measures and why it might matter for depression.</em></p>
+                    <p>These aren't arbitrary choices — each feature was selected to capture either the <em>level</em> (mean, median) or the <em>variability</em> (standard deviation) of a behavioral domain, because as you'll soon see, it's the variability that tells the more interesting story.</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Time Series Features -->
+            <div id="section2">
+                <div class="unit">
+                    <h3>Time Series Features</h3>
+                    <p>Everything we've covered so far describes <strong>aggregated features</strong> — summaries collapsed across the entire 4-month window. One number per person per feature. This is useful for comparing groups at a population level.</p>
+                    <p>But there's a second layer to the data that's arguably more interesting: the <strong>daily time series</strong> — what each person's behavior looked like, day by day, over the full observation period.</p>
+                    <p>For this, we extracted a leaner set of <strong>9 daily features</strong>, chosen to capture the essential "physiological triangle" of activity, energy, and cardiovascular state:</p>
+                    <p><strong>🚶 Activity</strong><br>
+                    Steps, sedentary minutes, fairly active minutes, very active minutes</p>
+                    <p><strong>🔥 Energy Expenditure</strong><br>
+                    Basal metabolic rate calories, total calories burned, marginal calories</p>
+                    <p><strong>❤️ + 🛏️ Physiology &amp; Sleep</strong><br>
+                    Average heart rate, minutes in bed</p>
+                    <p><em>These 9 features form the raw input for the temporal models you'll encounter later — the HMM and LSTM-Autoencoder sections. Think of them as the heartbeat of each person's daily life.</em></p>
+                </div>
+            </div>
+
+            <!-- Section 3: Extra Preprocessing for Time Series -->
+            <div id="section3">
+                <div class="unit">
+                    <h3>Extra Preprocessing for Time Series Data</h3>
+                    <p>The time series data required its own cleaning pipeline. Similar in spirit to the aggregated approach, but with one extra consideration of <strong>temporal continuity</strong>.</p>
+                    <p>A sequence model that encounters a sudden unexplained gap doesn't just lose information. It can learn the wrong patterns entirely, mistaking a missing week for a behavioral shift.</p>
+                    <p>We applied the same physiological plausibility filtering as before, removing values that fell outside biologically credible ranges. Then, for imputation, we used the same three-step hierarchy as we did for the aggregated features.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Missingness Flags -->
+            <div id="section4">
+                <div class="unit">
+                    <p>But there's one thing we did here that we <em>didn't</em> do for the aggregated features.</p>
+                    <blockquote><strong>"We kept the missingness itself as data."</strong></blockquote>
+                    <p>Before imputing anything, we created explicit <strong>missingness flags</strong> for each day — binary markers indicating whether heart rate, sleep, or steps were missing. A composite daily flag captured whether <em>any</em> of the three core signals was absent that day.</p>
+                    <p>Why does this matter? Because the pattern of when someone stops wearing their device isn't random noise — it may reflect how they're actually doing. A week where someone barely syncs their Fitbit could itself be a behavioral signal of withdrawal or dysregulation. By retaining these flags as separate analytic variables, we ensure those signals aren't erased by imputation.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: Final Time Series Sample -->
+            <div id="section5">
+                <div class="unit">
+                    <h3>Final Time Series Sample</h3>
+                    <p>After filtering, plausibility checks, and imputation, the final time series analytic sample comprised <strong>937 case individuals</strong>.</p>
+                    <p>You'll notice this is larger than the 588 cases in the aggregated analysis — and intentionally so. The time series analysis didn't require propensity score matching, since the models it feeds into (HMM, LSTM-VAE) operate at the individual level rather than making group comparisons.</p>
+                </div>
+            </div>
+
+            <!-- Section 6: Transition -->
+            <div id="section6">
+                <div class="unit">
+                    <blockquote><em>"Two datasets. Fifteen summary features. Nine daily features. 937 individuals.<br><br>Now the real question: does any of this actually separate depressed from healthy people?"</em></blockquote>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <a href="../../regression/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Chapter 2</h4>
+                <p>Between Group Comparison →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">📊</div>
+                <span class="nav-unit-title">Aggregated Features</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">📈</div>
+                <span class="nav-unit-title">Time Series Features</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-three">
+                <div class="nav-tile-icon">🔬</div>
+                <span class="nav-unit-title">Final Sample</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Aggregated Feature Circles -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-agg-features">
+                    <svg id="agg-features-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Time Series Split Visual -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-ts-features">
+                    <svg id="ts-features-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Gappy Time Series + Imputation -->
+        <div class="visualization-section" id="section-3">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-ts-cleaning">
+                    <svg id="ts-cleaning-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Missingness Flags Animation -->
+        <div class="visualization-section" id="section-4">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-miss-flags">
+                    <svg id="miss-flags-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Funnel Diagram -->
+        <div class="visualization-section" id="section-5">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-funnel">
+                    <svg id="funnel-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Transition Quote -->
+        <div class="visualization-section" id="section-6">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-transition">
+                    <svg id="transition-svg" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="features.js"></script>
+</body>
+
+</html>

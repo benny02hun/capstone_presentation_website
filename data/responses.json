@@ -1,0 +1,22 @@
+{
+  "q1": {
+    "biological": 2,
+    "life-event": 6,
+    "cumulative": 3,
+    "no-idea": 5
+  },
+  "q2": {
+    "sleep": {
+      "reduced": 9,
+      "increased": 4
+    },
+    "activity": {
+      "increased": 4,
+      "decreased": 9
+    },
+    "heartrate": {
+      "increased": 8,
+      "decreased": 5
+    }
+  }
+}

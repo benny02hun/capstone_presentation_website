@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acquiring the Dataset — Depression: Reinvestigated</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Chapter Styles -->
+    <link rel="stylesheet" href="../chapter.css">
+</head>
+
+<body>
+    <!-- ===================== HEADER + PROGRESS BAR ===================== -->
+    <div class="chapter-header">
+        <div class="progress-bar">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="header-wrapper">
+            <a href="../index.html" class="header-back">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M12 15L6 9L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Chapter 1: Preprocessing Data
+            </a>
+            <span class="header-chapter-title" id="header-chapter-title">Acquiring the Dataset</span>
+        </div>
+    </div>
+
+    <!-- ===================== LEFT COLUMN (Scrollable Explanation) ===================== -->
+    <div class="col-left">
+        <div class="col-left-wrapper">
+
+            <!-- Section 0: Chapter Intro -->
+            <div id="section0">
+                <div class="chapter-intro">
+                    <h4>Chapter 1: Preprocessing Data</h4>
+                    <h1>Acquiring the Dataset</h1>
+                    <p>Before any analysis, we need data. This section introduces where our data comes from — the <em>All of Us</em> Research Program — and what kind of wearable signals we'll be working with.</p>
+                </div>
+                <div class="scroll-down" id="scroll-down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 18M6 13L12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Section 1: All of Us Research Program -->
+            <div id="section1">
+                <div class="unit">
+                    <h3>All of Us Research Program</h3>
+                    <p>The <a href="https://allofus.nih.gov/" target="_blank"><em>All of Us</em> Research Program</a> is a historic effort by the National Institutes of Health (NIH) to gather health data from over <strong>one million people</strong> living in the United States.</p>
+                    <p>Its mission is to accelerate health research by building one of the <strong>most diverse</strong> biomedical datasets in history, and reflecting differences in lifestyle, environment, and biology across communities that have historically been underrepresented in research.</p>
+                    <p>Participants contribute a wide range of data: electronic health records, survey responses, physical measurements, genomic data, and crucially for our study, <strong>wearable device data from Fitbit</strong>.</p>
+                    <p>The program's <strong>Researcher Workbench</strong> provides a cloud-based environment where approved researchers can analyze de-identified data. This is where our journey begins! Accessing the Fitbit wearable data linked with participants' survey-derived depression diagnoses.</p>
+                </div>
+            </div>
+
+            <!-- Section 2: Fitbit Dataset -->
+            <div id="section2">
+                <div class="unit">
+                    <h3>Fitbit Dataset</h3>
+                    <p>My starting hypothesis was straightforward: if depression fundamentally alters how people feel and function, it should leave a trace in their <em>daily behavior</em> — how much they move, how they sleep, how their heart responds to rest and activity.</p>
+                    <p>Fitbit tracks exactly these things, passively, continuously, in real life rather than in a clinic. No questionnaires. No self-reporting bias. Just raw behavioral signal, day after day.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer: Next Section -->
+        <a href="../filtering/index.html" class="chapter-footer">
+            <div class="chapter-footer-wrapper">
+                <h4>Next</h4>
+                <p>Preliminary Subject Filtering →</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- ===================== RIGHT COLUMN (Fixed Visualizations) ===================== -->
+    <div class="col-right">
+
+        <!-- Section 0: Navigation Tiles (visible initially) -->
+        <div class="nav-section" id="section-0">
+            <div class="nav-unit-wrapper" id="nav-one">
+                <div class="nav-tile-icon">🏛️</div>
+                <span class="nav-unit-title">All of Us Research Program</span>
+            </div>
+            <div class="nav-unit-wrapper" id="nav-two">
+                <div class="nav-tile-icon">⌚</div>
+                <span class="nav-unit-title">Fitbit Dataset</span>
+            </div>
+        </div>
+
+        <!-- Section 1: All of Us Visualization -->
+        <div class="visualization-section" id="section-1">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-allofus">
+                    <img src="../img/All_of_Us.jpg" alt="All of Us Research Program" class="viz-image">
+                    <div class="viz-caption">
+                        <p>The <em>All of Us</em> Research Program aims to enroll over 1 million participants to build a comprehensive biomedical dataset.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Fitbit Data Streams -->
+        <div class="visualization-section" id="section-2">
+            <div class="visualization-wrapper">
+                <div class="viz-content" id="viz-fitbit">
+                    <svg id="fitbit-streams" width="100%" height="100%"></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="acquiring.js"></script>
+</body>
+
+</html>
