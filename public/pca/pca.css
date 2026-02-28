@@ -89,7 +89,7 @@
     background: var(--ch-highlight, #DDD8EE);
     border-left: 4px solid var(--ch-link, #5B3A8C);
     border-radius: 0 10px 10px 0;
-    font-size: 1.35rem;
+    font-size: 1.01rem;
     color: var(--ch-heading, #2D1B4E);
     line-height: 1.7;
 }

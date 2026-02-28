@@ -39,7 +39,7 @@ body {
     color: var(--sum-text);
     overflow-x: hidden;
     line-height: 1.85;
-    font-size: 18px;
+    font-size: 13.5px;
 }
 
 a { color: var(--sum-link); text-decoration: none; }
@@ -93,7 +93,7 @@ a:hover { text-decoration: underline; }
 
 .sum-hero-title {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-size: clamp(1.65rem, 3.75vw, 2.55rem);
     font-weight: 600;
     color: var(--sum-heading);
     line-height: 1.25;
@@ -101,7 +101,7 @@ a:hover { text-decoration: underline; }
 }
 
 .sum-hero-sub {
-    font-size: 1.15rem;
+    font-size: 0.86rem;
     color: var(--sum-text-light);
     max-width: 660px;
     margin: 0 auto;
@@ -139,7 +139,7 @@ a:hover { text-decoration: underline; }
 
 .sum-section h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-size: clamp(1.2rem, 2.25vw, 1.65rem);
     font-weight: 600;
     color: var(--sum-heading);
     line-height: 1.3;
@@ -353,7 +353,7 @@ a:hover { text-decoration: underline; }
 /* ---------- Pull Quote ---------- */
 .sum-pull-quote {
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     font-style: italic;
     color: var(--sum-heading);
     text-align: center;

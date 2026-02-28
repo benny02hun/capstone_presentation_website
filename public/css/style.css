@@ -196,7 +196,7 @@ button {
 
 .subtitle {
     font-weight: 300;
-    font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+    font-size: clamp(0.675rem, 1.35vw, 0.86rem);
     color: var(--text-secondary);
     max-width: 600px;
     margin: 0 auto 2.5rem auto;
@@ -259,7 +259,7 @@ button {
     font-family: var(--font-display);
     font-weight: 400;
     font-style: italic;
-    font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+    font-size: clamp(1.05rem, 2.625vw, 1.875rem);
     color: var(--text-bright);
     margin-bottom: 1.5rem;
     line-height: 1.4;
@@ -270,7 +270,7 @@ button {
 }
 
 .intro-subtext {
-    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-size: clamp(0.79rem, 1.35vw, 0.975rem);
     color: var(--text-muted);
     margin-bottom: 2.5rem;
     font-weight: 300;
@@ -621,7 +621,7 @@ button {
 }
 
 .model-description {
-    font-size: 1rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     margin-bottom: 2rem;
     font-style: italic;
@@ -641,7 +641,7 @@ button {
 .model-text {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-size: clamp(0.825rem, 1.875vw, 1.2rem);
     color: var(--text-bright);
     line-height: 1.7;
     text-align: center;
@@ -772,7 +772,7 @@ button {
 
 .cosmic-line {
     font-family: var(--font-display);
-    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-size: clamp(0.9rem, 1.875vw, 1.24rem);
     line-height: 1.85;
     color: rgba(255, 255, 254, 0.92);
     margin-bottom: 2.2rem;
@@ -836,14 +836,14 @@ button {
 .explanation-heading {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-size: clamp(1.125rem, 2.25vw, 1.65rem);
     color: #2C2840;
     margin-bottom: 1rem;
     line-height: 1.3;
 }
 
 .explanation-text {
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-size: clamp(0.86rem, 1.5vw, 1.01rem);
     color: #4A4560;
     line-height: 1.85;
     font-weight: 400;
@@ -861,7 +861,7 @@ button {
 
 .explanation-highlight {
     font-family: var(--font-display);
-    font-size: clamp(1.1rem, 2vw, 1.35rem) !important;
+    font-size: clamp(0.825rem, 1.5vw, 1.01rem) !important;
     font-weight: 500;
     color: #38346A !important;
     font-style: italic;
@@ -909,7 +909,7 @@ button {
 }
 
 .content-map-subtitle {
-    font-size: 1.1rem;
+    font-size: 0.825rem;
     color: #6B6580;
     margin-bottom: 2.5rem;
     line-height: 1.6;

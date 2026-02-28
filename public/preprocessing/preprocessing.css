@@ -109,7 +109,7 @@ body {
 .prep-section-title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-size: clamp(1.65rem, 3.375vw, 2.55rem);
     color: var(--text-bright);
     line-height: 1.15;
     margin-bottom: 1rem;
@@ -132,7 +132,7 @@ body {
 }
 
 .prep-description {
-    font-size: 1rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     line-height: 1.7;
     font-weight: 300;
