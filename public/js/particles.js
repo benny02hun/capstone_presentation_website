@@ -34,8 +34,8 @@
     ];
 
     const NUM = 200;
-    const BASE_R = 10;
-    const MAX_R = 32;
+    const BASE_R = 5;
+    const MAX_R = 16;
 
     /* ---------- Create Nodes ---------- */
     const circles = Array.from({ length: NUM }, (_, i) => ({
@@ -53,7 +53,7 @@
         .force('charge', d3.forceManyBody().strength((d, i) => (i === 0 ? -4000 : 0)))
         .force('x', d3.forceX(width / 2).strength(0.018))
         .force('y', d3.forceY(height / 2).strength(0.018))
-        .force('collision', d3.forceCollide().radius(d => d.radius + 6).strength(0.85).iterations(2))
+        .force('collision', d3.forceCollide().radius(d => d.radius + 3).strength(0.85).iterations(2))
         .alphaDecay(0.004)
         .velocityDecay(0.28)
         .on('tick', render);
@@ -85,7 +85,7 @@
 
     /* ---------- Draw Face ---------- */
     function drawFace(c, x, y, r, type) {
-        if (r < 7) return; // too small
+        if (r < 4) return; // too small
 
         const eyeR = Math.max(0.8, r * 0.08);
         const eyeY = y - r * 0.18;

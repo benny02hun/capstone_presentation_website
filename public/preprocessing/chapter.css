@@ -233,6 +233,17 @@ a {
     text-decoration-color: var(--ch-link);
 }
 
+.unit blockquote {
+    margin: 1.4rem 0;
+    padding: 1.2rem 1.4rem;
+    background: var(--ch-highlight);
+    border-left: 4px solid var(--ch-link);
+    border-radius: 0 10px 10px 0;
+    font-size: 1.09rem;
+    color: var(--ch-heading);
+    line-height: 1.7;
+}
+
 .unit strong {
     color: var(--ch-heading);
     font-weight: 600;
